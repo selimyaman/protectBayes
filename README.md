@@ -1,0 +1,135 @@
+# protectBayes
+
+**Bayesian partially protected Lasso and elastic net regression for R.**
+Designate theoretically important predictors, shrink exploratory predictors,
+and carry posterior uncertainty through prediction.
+
+[![R checks](https://github.com/selimyaman/protectBayes/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/selimyaman/protectBayes/actions/workflows/R-CMD-check.yaml)
+[Documentation](https://selimyaman.github.io/protectBayes/) ·
+[Mathematical specification](docs/mathematics.md) ·
+[Audit of protectR](docs/audit.md) ·
+[Migration](docs/migration.md) ·
+[Python implementation](https://github.com/selimyaman/protectbayes-python)
+
+Developed by **Selim Yaman, Yasir Atalan and Jeff Gill**. This is a separately
+installable successor to [protectR](https://github.com/selimyaman/protectR),
+with corrected statistical updates and protection mapping. Version 0.1.0
+supports Gaussian outcomes. It does not implement logistic regression.
+
+## Install
+
+Until a CRAN release is confirmed, install from GitHub:
+
+```r
+install.packages("remotes")
+remotes::install_github("selimyaman/protectBayes")
+```
+
+CRAN submission and acceptance are distinct from GitHub availability. See
+[release status](docs/release-status.md) for the current verified state.
+
+## Fit and predict
+
+```r
+library(protectBayes)
+set.seed(41)
+d <- data.frame(theory = rnorm(120), exploratory = rnorm(120),
+                group = factor(rep(c("A", "B", "C"), 40)))
+d$y <- 3 + 1.5*d$theory + 0.4*(d$group == "B") + rnorm(120)
+train <- d[1:90, ]
+test <- d[91:120, ]
+
+bpl <- protect_lasso(y ~ theory + exploratory + group, train,
+                     protected = c("theory", "group"), seed = 123)
+bpen <- protect_elastic_net(y ~ theory + exploratory + group, train,
+                            protected = c("theory", "group"),
+                            lasso = 1, ridge = 0.5, seed = 123)
+summary(bpen)
+diagnostics(bpen)
+predict(bpen, test, interval = "prediction")
+mean((test$y - predict(bpen, test))^2)
+plot(bpen)
+```
+
+Use `posterior_epred()` for conditional-mean draws, `posterior_predict()` for
+replicated observations, and `log_lik()` for pointwise predictive densities.
+A fitted object retains predictor names, contrasts, training means/scales,
+chain seeds and sampler settings. `saveRDS()` preserves the complete analysis
+object. R/Python draws agree in distribution, not bit for bit.
+
+## What protection means
+
+* **BPL:** protected local variances have a fixed exponential prior rather than
+  the learned global Lasso rate. They still have fixed local shrinkage.
+* **BPEN:** protected slopes have a weak normal prior, while other slopes have
+  both Laplace and Gaussian penalties. `lasso` is an L1 **rate** and `ridge`
+  is an L2 precision. Appendix 2's Laplace scale maps to `lasso=1/lambda1`.
+* Names and complete formula terms determine protection. Unknown names error.
+  Factor terms protect all their contrast columns. Main-effect protection does
+  not implicitly protect interactions.
+* Protection does not guarantee significance, exact nonzero effects, causal
+  identification or better prediction. Continuous shrinkage is not discrete
+  variable selection. Inspect diagnostics and prior sensitivity.
+
+The default residual prior is inverse-gamma(2,1), with mean variance 1 in
+response units. Change `variance_prior` when that scale is unsuitable.
+
+## Tune without test leakage
+
+```r
+cv <- cv_protect(y ~ theory + exploratory + group, train,
+                 protected = c("theory", "group"),
+                 grid = expand.grid(lasso = c(0.5, 1), ridge = c(0, 1)),
+                 folds = 3, draws = 500, warmup = 500, chains = 4, seed = 21)
+cv$scores
+cv$fold_scores
+mean((test$y - predict(cv$fit, test))^2)
+```
+
+Scaling is fitted independently inside each training fold. The selected CV
+score is optimistic after tuning; evaluate on untouched data or with nested
+CV. For clustered data, provide group-aware `fold_id`. Rolling time splits
+are not implemented. Unseen factor levels produce a clear error.
+
+## Reliability and scope
+
+The package uses exact Gibbs conditionals, Cholesky solves, an auxiliary
+Gaussian sampler for p>n, local RNG state, multiple chains, and established
+rank-normalized diagnostics from `posterior`. Tests include independent
+numerical posterior integration, conditional moments, data/schema handling,
+original-unit prediction and leakage checks. See [validation](docs/validation.md)
+for executed results and limits. Dense matrices and stored posterior draws
+still constrain very large problems.
+
+Missing values, offsets, weights and non-Gaussian likelihoods are not supported.
+There are no bundled empirical replications of ANES/Liberia/Colombia and no
+claim of universal accuracy gains. The accompanying audit separates verified
+software defects from questions that require the original analysis materials.
+
+## Required scholarly citation
+
+Please cite the methodological articles in research, reports and software
+using these methods. Cite **both** when using both BPL and BPEN:
+
+1. Yaman, S., Atalan, Y., & Gill, J. (2024). Bridging prediction and theory:
+   Introducing the Bayesian Partially-Protected Lasso. *Electoral Studies*,
+   87, 102730. [doi:10.1016/j.electstud.2023.102730](https://doi.org/10.1016/j.electstud.2023.102730).
+2. Atalan, Y., Yaman, S., & Gill, J. (2026). Bayesian partially-protected
+   regularization as a model selection tool. *Journal of Applied Statistics*,
+   53(7), 1316–1341. [doi:10.1080/02664763.2025.2559025](https://doi.org/10.1080/02664763.2025.2559025).
+
+Run `citation("protectBayes")` for bibliographic records. `CITATION.cff` and
+`codemeta.json` provide machine-readable metadata. This scholarly citation
+request does not add restrictions to the MIT license.
+
+## Development and AI assistance
+
+See [contributing](CONTRIBUTING.md). This successor was prepared with AI
+assistance in Codex; the maintainer requested the acknowledgement
+**“GPT-6.2 Astra, extra high.”** That is the maintainer-supplied model label,
+not independently verified runtime metadata. The three named developers retain
+attribution. AI assistance is not an author or a substitute for scientific
+review; the derivations, tests and limitations are available for inspection.
+
+[Agent guide](llms.txt) · [Machine-readable metadata](codemeta.json) ·
+[License](LICENSE.md)

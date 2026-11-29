@@ -1,0 +1,10 @@
+bibentry(bibtype = "Article",
+  title = "Bridging prediction and theory: Introducing the Bayesian Partially-Protected Lasso",
+  author = c(person("Selim", "Yaman"), person("Yasir", "Atalan"), person("Jeff", "Gill")),
+  journal = "Electoral Studies", year = "2024", volume = "87", pages = "102730",
+  doi = "10.1016/j.electstud.2023.102730")
+bibentry(bibtype = "Article",
+  title = "Bayesian partially-protected regularization as a model selection tool",
+  author = c(person("Yasir", "Atalan"), person("Selim", "Yaman"), person("Jeff", "Gill")),
+  journal = "Journal of Applied Statistics", year = "2026", volume = "53",
+  number = "7", pages = "1316--1341", doi = "10.1080/02664763.2025.2559025")

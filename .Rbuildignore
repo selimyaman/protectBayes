@@ -1,0 +1,16 @@
+^\.git$
+^\.github$
+^\.gitignore$
+^docs$
+^validation$
+^CITATION\.cff$
+^codemeta\.json$
+^llms\.txt$
+^AGENTS\.md$
+^CONTRIBUTING\.md$
+^cran-comments\.md$
+^LICENSE\.md$
+^.*\.Rcheck$
+^.*\.tar\.gz$
+^tools$
+^_site$

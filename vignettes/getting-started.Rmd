@@ -1,0 +1,87 @@
+---
+title: "Protected Bayesian regression: an auditable workflow"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Protected Bayesian regression: an auditable workflow}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse=TRUE, comment="#>")
+```
+
+Choose theoretically justified protection before examining outcome associations.
+Both models support Gaussian outcomes; protection does not imply causality or
+statistical significance. The default residual variance prior is inverse-gamma
+with shape 2 and scale 1. Change it to suit your response units.
+
+```{r data}
+library(protectBayes)
+set.seed(42)
+d <- data.frame(theory=rnorm(80), noise=rnorm(80),
+                group=factor(rep(c("A","B"),40)))
+d$y <- 2 + 1.2*d$theory + 0.5*(d$group=="B") + rnorm(80)
+train <- d[1:60, ]; test <- d[61:80, ]
+```
+
+This short vignette uses fewer draws than the defaults to keep package checks
+fast. Use more draws and inspect convergence diagnostics for actual analyses.
+Factor protection applies to every model-matrix column for that term.
+
+```{r fit}
+f <- protect_elastic_net(y~theory+noise+group, train,
+                          protected=c("theory","group"),
+                          lasso=1, ridge=0.5, draws=200, warmup=200, chains=2)
+summary(f)
+diagnostics(f)
+```
+
+`lasso` is a rate; Appendix 2 of Atalan, Yaman and Gill (2026) expresses its
+reciprocal as a Laplace scale. Larger `ridge` and `lasso` increase penalties.
+Protected BPEN coefficients have normal priors with standard deviation 100 by
+default. Hierarchical BPL instead uses protected local variances with a fixed
+exponential rate: these coefficients remain locally shrunk.
+
+```{r bpl}
+bpl <- protect_lasso(y~theory+noise+group, train,
+                     protected=c("theory","group"),
+                     draws=200, warmup=200, chains=2)
+coef(bpl)
+```
+
+Predictions use training transformations and need no outcome values. Credible
+intervals describe the mean; prediction intervals also include residual noise.
+
+```{r prediction}
+predict(f, test[1:3, ], interval="credible")
+predict(f, test[1:3, ], interval="prediction")
+mean((test$y-predict(f,test))^2)
+dim(posterior_predict(f,test))
+```
+
+Use `cv_protect()` for fixed BPEN penalty grids, with preprocessing refitted
+inside training folds. The selected CV score is optimistic after tuning; an
+untouched test set or nested CV is required for performance assessment. Pass
+`fold_id` for group-aware splits. New factor levels and missing values error.
+
+```{r plot, fig.width=7, fig.height=3.5}
+plot(f)
+```
+
+The fit includes original-scale draws, chain seeds and sampler settings.
+`saveRDS(f,"fit.rds")` saves a complete analysis object. The detailed derivation,
+prior choices, old-package audit and validation scripts are included in the
+GitHub repository. Continuous shrinkage does not yield exact zero coefficients
+or posterior inclusion probabilities.
+
+## Citation
+
+Please cite Yaman, Atalan and Gill (2024), *Electoral Studies* 87, 102730,
+<https://doi.org/10.1016/j.electstud.2023.102730>, and Atalan, Yaman and Gill
+(2026), *Journal of Applied Statistics* 53(7), 1316-1341,
+<https://doi.org/10.1080/02664763.2025.2559025>, when using these methods.
+
+```{r citation}
+citation("protectBayes")
+```

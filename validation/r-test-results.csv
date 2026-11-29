@@ -1,0 +1,20 @@
+"file","context","test","nb","failed","skipped","error","warning","user","system","real","passed"
+"test-contract.R","contract","names, not positions, determine protection",4,0,FALSE,FALSE,0,0.103,0.00700000000000001,0.114,4
+"test-contract.R","contract","factor and interaction protection follows model terms",3,0,FALSE,FALSE,0,0.019,0.001,0.02,3
+"test-contract.R","contract","RNG scope and initialization are reproducible",5,0,FALSE,FALSE,0,0.019,0.002,0.021,5
+"test-contract.R","contract","seed restores absence of a caller RNG state",1,0,FALSE,FALSE,0,0.002,0.001,0.003,1
+"test-contract.R","contract","one predictor, all protected, no protection and small draws work",14,0,FALSE,FALSE,0,0.019,0.00399999999999999,0.024,14
+"test-contract.R","contract","no-intercept models preserve zero origin",3,0,FALSE,FALSE,0,0.006,0.001,0.006,3
+"test-contract.R","contract","input failures are explicit",14,0,FALSE,FALSE,0,0.034,0.001,0.035,14
+"test-contract.R","contract","thinning retains exactly the requested count and aligned draws",4,0,FALSE,FALSE,0,0.00800000000000001,0.001,0.0089999999999999,4
+"test-cv.R","cv","CV returns honest held-out predictions and fold-local transforms",8,0,FALSE,FALSE,0,0.118,0.004,0.125,8
+"test-mathematics.R","mathematics","precision-normal sampler has correct correlated covariance",2,0,FALSE,FALSE,0,0.364,0.00499999999999999,0.374,2
+"test-mathematics.R","mathematics","local variance kernel matches numerical GIG moments including zero",5,0,FALSE,FALSE,0,0.014,0.003,0.0170000000000001,5
+"test-mathematics.R","mathematics","BPEN agrees with independent one-dimensional posterior integration",3,0,FALSE,FALSE,0,0.536,0.00900000000000001,0.548,3
+"test-mathematics.R","mathematics","ridge limit agrees with its independently integrated posterior",1,0,FALSE,FALSE,0,0.182,0.00299999999999999,0.185,1
+"test-mathematics.R","mathematics","BPL all-protected prior agrees with two-dimensional integration",1,0,FALSE,FALSE,0,0.411,0.003,0.485,1
+"test-mathematics.R","mathematics","high-dimensional auxiliary sampler agrees with exact Gaussian moments",3,0,FALSE,FALSE,0,0.334,0.003,0.338,3
+"test-prediction.R","prediction","predictions use training transformations and original units",9,0,FALSE,FALSE,0,0.0270000000000001,0.003,0.0299999999999998,9
+"test-prediction.R","prediction","matrix predictions align named columns",3,0,FALSE,FALSE,0,0.00800000000000001,0,0.0089999999999999,3
+"test-prediction.R","prediction","predictive draws include observation and coefficient uncertainty",3,0,FALSE,FALSE,0,0.0960000000000001,0.001,0.0970000000000004,3
+"test-prediction.R","prediction","diagnostics include every sampled variable without naming collisions",4,0,FALSE,FALSE,0,0.0309999999999997,0.00199999999999999,0.032,4

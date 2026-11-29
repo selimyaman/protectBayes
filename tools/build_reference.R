@@ -1,0 +1,6 @@
+dir.create('_site/reference',recursive=TRUE,showWarnings=FALSE)
+files<-list.files('man',pattern='[.]Rd$',full.names=TRUE)
+for(f in files) tools::Rd2HTML(f,out=file.path('_site/reference',sub('[.]Rd$','.html',basename(f))))
+file.copy(file.path(R.home('doc'),'html','R.css'),'_site/reference/R.css',overwrite=TRUE)
+links<-paste0('<li><a href="',sub('[.]Rd$','.html',basename(files)),'">',sub('[.]Rd$','',basename(files)),'</a></li>',collapse='\n')
+writeLines(paste0('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>R API | protectBayes</title><link rel="stylesheet" href="../style.css"></head><body><main><h1>R API reference</h1><p><a href="../index.html">Documentation home</a></p><ul>',links,'</ul></main></body></html>'),'_site/reference/index.html')

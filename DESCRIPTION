@@ -1,0 +1,28 @@
+Package: protectBayes
+Title: Bayesian Partially Protected Lasso and Elastic Net Regression
+Version: 0.1.0
+Authors@R: c(
+    person("Selim", "Yaman", email = "selimyaman26@gmail.com",
+           role = c("aut", "cre"), comment = c(ORCID = "0000-0003-4723-5512")),
+    person("Yasir", "Atalan", email = "ayasiratalan@gmail.com",
+           role = "aut", comment = c(ORCID = "0009-0003-9219-4833")),
+    person("Jeff", "Gill", email = "jgill@american.edu",
+           role = "aut", comment = c(ORCID = "0000-0002-8592-8996")))
+Description: Fits Gaussian Bayesian partially protected Lasso and elastic net
+    regression with explicit priors for scientifically designated predictors.
+    Implements the methods of Yaman, Atalan and Gill (2024)
+    <doi:10.1016/j.electstud.2023.102730> and Atalan, Yaman and Gill (2026)
+    <doi:10.1080/02664763.2025.2559025>, with documented corrections and
+    parameterizations. Provides multiple-chain Gibbs sampling, convergence
+    diagnostics, original-scale posterior prediction and cross-validation.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Depends: R (>= 4.1.0)
+Imports: stats, graphics, utils, posterior (>= 1.4.0)
+Suggests: testthat (>= 3.0.0), knitr, rmarkdown
+VignetteBuilder: knitr
+Config/testthat/edition: 3
+URL: https://github.com/selimyaman/protectBayes
+BugReports: https://github.com/selimyaman/protectBayes/issues
+RoxygenNote: 7.3.2
+Roxygen: list(markdown = TRUE)
