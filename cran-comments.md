@@ -1,13 +1,31 @@
 ## New submission
 
-protectBayes is a separately named successor to the authors' research prototype
-protectR (GitHub only). It implements Gaussian Bayesian partially protected
-Lasso and elastic net regression, with explicit priors and corrected updates.
-Both methodological articles are cited in DESCRIPTION and inst/CITATION.
+protectBayes is a new, separately named successor to the authors' research
+prototype protectR (GitHub only). It implements Gaussian Bayesian partially
+protected Lasso and elastic net regression with explicitly documented priors,
+corrected conditional updates, prediction and convergence diagnostics.
+Both methodological papers are cited in DESCRIPTION and inst/CITATION.
+All three original developers are retained; Selim Yaman is the maintainer.
 
 ## Test environments
 
-Validation in progress; final results will replace this entry before submission.
+* GitHub Actions, R 4.6.2, Ubuntu: Status OK.
+* GitHub Actions, R 4.6.2, Windows: Status OK.
+* GitHub Actions, R 4.6.2, macOS: Status OK.
+* GitHub Actions, current R-devel, Ubuntu: Status OK.
+  Run: https://github.com/selimyaman/protectBayes/actions/runs/46319122686
+* Local macOS / Apple Silicon, R 4.4.1, R CMD check --as-cran:
+  0 errors, 0 warnings, 2 notes.
+
+The local notes are "New submission" and "unable to verify current time".
+The latter is an environment clock-verification issue, not future source
+file timestamps; all CI platforms passed without these environment notes.
+
+The test suite has 90 passing assertions. Separate repository validation
+includes direct posterior integration checks, 500 prior-predictive calibration
+datasets, and R/Python posterior moment comparisons. Long simulations are
+outside the CRAN test suite. No network, installation or implicit file writes
+occur during package runtime or tests.
 
 ## Downstream dependencies
 

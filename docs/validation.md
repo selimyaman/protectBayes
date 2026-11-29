@@ -80,4 +80,6 @@ restores caller RNG; exact bitwise cross-platform reproduction is not promised.
 Dense Gaussian models only; no logistic, sparse-design, missing-data,
 survey-weighted or multilevel likelihood. Real-data predictive superiority,
 causal validity and empirical-paper replication have not been established.
-Cross-language parity is documented with the Python package once executed.
+Cross-language parity checks are now available in the [Python validation report](https://selimyaman.github.io/protectbayes-python/docs/validation.html):
+34 parameter distributions across four scenarios; maximum discrepancies were
+1.84 combined MCSE for means and 2.27 for standard deviations.
