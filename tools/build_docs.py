@@ -12,7 +12,7 @@ out.mkdir(exist_ok=True)
 base = 'https://selimyaman.github.io/protectBayes/'
 css = '''body{margin:0;font:17px/1.65 system-ui,sans-serif;color:#182b39;background:#f7f9fc}header{background:#102d40;color:white;padding:25px max(24px,calc((100% - 1060px)/2))}header a{color:#c2eaff;margin-right:18px}main{max-width:1060px;margin:35px auto;padding:0 24px 60px}h1,h2,h3{line-height:1.2;color:#123b50}h1{font-size:2.6rem}h2{margin-top:2em}a{color:#006c91}pre{background:#eaf0f5;padding:18px;overflow:auto;border-radius:8px;font-size:14px}code{font-size:.9em}table{border-collapse:collapse;width:100%;display:block;overflow:auto}th,td{text-align:left;padding:10px;border-bottom:1px solid #ccd7df;vertical-align:top}blockquote{border-left:4px solid #4e9aa6;padding-left:18px}img{max-width:100%}footer{font-size:14px;color:#405967;border-top:1px solid #ccd7df;padding-top:20px}'''
 (out/'style.css').write_text(css)
-nav=[('README.html','Start'),('docs/mathematics.html','Mathematics'),('docs/audit.html','Audit'),('docs/validation.html','Validation'),('docs/migration.html','Migration'),('reference/index.html','R API')]
+nav=[('README.html','Start'),('docs/mathematics.html','Mathematics'),('docs/validation.html','Validation'),('docs/migration.html','Migration'),('reference/index.html','R API')]
 meta=json.loads((root/'codemeta.json').read_text())
 meta['@context']='https://schema.org'
 files=[root/'README.md',root/'CONTRIBUTING.md',root/'LICENSE.md',*sorted((root/'docs').glob('*.md'))]

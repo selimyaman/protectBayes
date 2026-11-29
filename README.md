@@ -7,14 +7,16 @@ and carry posterior uncertainty through prediction.
 [![R checks](https://github.com/selimyaman/protectBayes/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/selimyaman/protectBayes/actions/workflows/R-CMD-check.yaml)
 [Documentation](https://selimyaman.github.io/protectBayes/) ·
 [Mathematical specification](docs/mathematics.md) ·
-[Audit of protectR](docs/audit.md) ·
 [Migration](docs/migration.md) ·
 [Python implementation](https://github.com/selimyaman/protectbayes-python)
 
-Developed by **Selim Yaman, Yasir Atalan and Jeff Gill**. This is a separately
-installable successor to [protectR](https://github.com/selimyaman/protectR),
-with corrected statistical updates and protection mapping. Version 0.1.0
-supports Gaussian outcomes. It does not implement logistic regression.
+Developed by **Selim Yaman, Yasir Atalan and Jeff Gill**. **protectBayes is the
+improved second version of the [protectR package](https://github.com/selimyaman/protectR)**,
+distributed under the new package name `protectBayes`. It expands protectR with
+Bayesian partially protected Lasso **and elastic net**, updated mathematical
+implementation, richer documentation, reproducible workflows and extensive tests.
+This second-generation package starts its own release series at version 0.1.0.
+It supports Gaussian outcomes; logistic regression is not implemented.
 
 ## Install
 
@@ -103,8 +105,7 @@ still constrain very large problems.
 
 Missing values, offsets, weights and non-Gaussian likelihoods are not supported.
 There are no bundled empirical replications of ANES/Liberia/Colombia and no
-claim of universal accuracy gains. The accompanying audit separates verified
-software defects from questions that require the original analysis materials.
+claim of universal accuracy gains.
 
 ## Required scholarly citation
 

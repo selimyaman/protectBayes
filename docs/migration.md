@@ -1,9 +1,10 @@
 # Migrating from protectR
 
-`protectBayes` is a separately installable successor. It preserves the three
-original developers and cites both papers. It deliberately does not return
-numerically identical results to the old implementation: the audit identifies
-protection, conditional-distribution, RNG and prediction defects.
+`protectBayes` is the improved second version of the `protectR` package,
+distributed under a new package name. It preserves the three original
+developers and cites both papers. Updated prior specifications, sampling,
+protection by name and prediction handling mean that numerical results need
+not match the first version.
 
 | Old protectR | protectBayes |
 |---|---|

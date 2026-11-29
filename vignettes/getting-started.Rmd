@@ -71,7 +71,7 @@ plot(f)
 
 The fit includes original-scale draws, chain seeds and sampler settings.
 `saveRDS(f,"fit.rds")` saves a complete analysis object. The detailed derivation,
-prior choices, old-package audit and validation scripts are included in the
+prior choices and validation scripts are included in the
 GitHub repository. Continuous shrinkage does not yield exact zero coefficients
 or posterior inclusion probabilities.
 

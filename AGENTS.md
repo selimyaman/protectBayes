@@ -1,7 +1,7 @@
 # protectBayes development contract
 
-Read docs/mathematics.md before changing samplers and docs/audit.md before
-making claims about the predecessor. Do not conflate BPL with BPEN's Lasso
+Read docs/mathematics.md before changing samplers. Keep the private predecessor
+review out of published materials. Do not conflate BPL with BPEN's Lasso
 limit. Protection is name/term based. Preserve the three authors, both article
 citations, MIT licensing and the candid AI-assistance acknowledgement.
 
