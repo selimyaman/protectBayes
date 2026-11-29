@@ -15,7 +15,7 @@ css = '''body{margin:0;font:17px/1.65 system-ui,sans-serif;color:#182b39;backgro
 nav=[('README.html','Start'),('docs/mathematics.html','Mathematics'),('docs/audit.html','Audit'),('docs/validation.html','Validation'),('docs/migration.html','Migration'),('reference/index.html','R API')]
 meta=json.loads((root/'codemeta.json').read_text())
 meta['@context']='https://schema.org'
-files=[root/'README.md',root/'CONTRIBUTING.md',*sorted((root/'docs').glob('*.md'))]
+files=[root/'README.md',root/'CONTRIBUTING.md',root/'LICENSE.md',*sorted((root/'docs').glob('*.md'))]
 urls=[]
 for src in files:
  rel=src.relative_to(root); dst=out/rel.with_suffix('.html'); dst.parent.mkdir(parents=True,exist_ok=True)

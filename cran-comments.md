@@ -17,6 +17,11 @@ All three original developers are retained; Selim Yaman is the maintainer.
 * Local macOS / Apple Silicon, R 4.4.1, R CMD check --as-cran:
   0 errors, 0 warnings, 2 notes.
 
+The submitted source archive was built with current R release (4.6.2), then
+that exact archive was checked with current R-devel (4.7.0) using --as-cran:
+0 errors, 0 warnings, 1 note (New submission).
+Run: https://github.com/selimyaman/protectBayes/actions/runs/46319726544
+
 The local notes are "New submission" and "unable to verify current time".
 The latter is an environment clock-verification issue, not future source
 file timestamps; all CI platforms passed without these environment notes.

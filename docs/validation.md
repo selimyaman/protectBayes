@@ -15,9 +15,10 @@ and BLAS details are in `validation/simulation-log.txt`.
 * Name/term protection, factor encoding, RNG scope, one-predictor and
   all-protected cases, missing/invalid inputs, exact retained dimensions,
   original-unit predictions, noise uncertainty, diagnostics and fold-local CV.
-* Initial local `R CMD check --as-cran` completed with zero errors/warnings;
-  code notes were corrected. Final check and registry status are recorded in
-  [release status](release-status.md), including any environment-only notes.
+* Final local `R CMD check --as-cran` completed with zero errors/warnings;
+  the current-R source archive also passed R-devel with only the expected
+  new-submission note. Final check and registry status are recorded in
+  [release status](release-status.md), including environment-only local notes.
 * GitHub Actions test current R on Linux, Windows and macOS, plus R-devel.
   See the [live check history](https://github.com/selimyaman/protectBayes/actions/workflows/R-CMD-check.yaml)
   for per-commit outcomes; a configured workflow alone is not evidence of passing.
