@@ -6,8 +6,8 @@ and carry posterior uncertainty through prediction.
 
 [![R checks](https://github.com/selimyaman/protectBayes/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/selimyaman/protectBayes/actions/workflows/R-CMD-check.yaml)
 [Documentation](https://selimyaman.github.io/protectBayes/) ·
-[Mathematical specification](docs/mathematics.md) ·
-[Migration](docs/migration.md) ·
+[Mathematical specification](https://selimyaman.github.io/protectBayes/docs/mathematics.html) ·
+[Migration](https://selimyaman.github.io/protectBayes/docs/migration.html) ·
 [Python implementation](https://github.com/selimyaman/protectbayes-python)
 
 Developed by **Selim Yaman, Yasir Atalan and Jeff Gill**. **protectBayes is the
@@ -28,7 +28,7 @@ remotes::install_github("selimyaman/protectBayes")
 ```
 
 CRAN submission and acceptance are distinct from GitHub availability. See
-[release status](docs/release-status.md) for the current verified state.
+[release status](https://selimyaman.github.io/protectBayes/docs/release-status.html) for the current verified state.
 
 ## Fit and predict
 
@@ -99,7 +99,7 @@ The package uses exact Gibbs conditionals, Cholesky solves, an auxiliary
 Gaussian sampler for p>n, local RNG state, multiple chains, and established
 rank-normalized diagnostics from `posterior`. Tests include independent
 numerical posterior integration, conditional moments, data/schema handling,
-original-unit prediction and leakage checks. See [validation](docs/validation.md)
+original-unit prediction and leakage checks. See [validation](https://selimyaman.github.io/protectBayes/docs/validation.html)
 for executed results and limits. Dense matrices and stored posterior draws
 still constrain very large problems.
 
@@ -125,12 +125,12 @@ request does not add restrictions to the MIT license.
 
 ## Development and AI assistance
 
-See [contributing](CONTRIBUTING.md). This successor was prepared with AI
+See [contributing](https://selimyaman.github.io/protectBayes/CONTRIBUTING.html). This successor was prepared with AI
 assistance in Codex; the maintainer requested the acknowledgement
 **“GPT-6.2 Astra, extra high.”** That is the maintainer-supplied model label,
 not independently verified runtime metadata. The three named developers retain
 attribution. AI assistance is not an author or a substitute for scientific
 review; the derivations, tests and limitations are available for inspection.
 
-[Agent guide](llms.txt) · [Machine-readable metadata](codemeta.json) ·
-[License](LICENSE.md)
+[Agent guide](https://selimyaman.github.io/protectBayes/llms.txt) · [Machine-readable metadata](https://selimyaman.github.io/protectBayes/codemeta.json) ·
+[License](https://selimyaman.github.io/protectBayes/LICENSE.html)

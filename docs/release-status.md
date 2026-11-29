@@ -7,13 +7,20 @@ Verified on 30 November 2026, version 0.1.0.
 | R source and local package | Implemented; 90 assertions passed; 500-dataset calibration completed |
 | GitHub | Published at [selimyaman/protectBayes](https://github.com/selimyaman/protectBayes) |
 | Documentation | Published at [GitHub Pages](https://selimyaman.github.io/protectBayes/) |
-| CRAN | Submitted and maintainer confirmation completed on 30 November 2026; awaiting CRAN review |
+| CRAN | Submitted and confirmed; automated Windows/Debian pretests completed; manual review pending |
 | Python | Published at [selimyaman/protectbayes-python](https://github.com/selimyaman/protectbayes-python); 29 tests and cross-platform CI passed |
 | PyPI | Distribution files ready; publication awaits account authentication and publishing authorization |
 
 The CRAN form confirmed: "The package has been uploaded successfully to CRAN
 submission team." This is submission confirmation, not acceptance or a CRAN
 release. Install from GitHub until CRAN availability is confirmed.
+
+CRAN's own Windows and Debian pretests completed on 30 November 2026 with
+zero errors, zero warnings, and one incoming-feasibility note. That note
+includes new-submission status, author surnames flagged by spell-check, and
+relative README links to files omitted from the source archive. The repository
+now uses public absolute URLs for those links. The corrected documentation is
+prepared for the review process; the pending submission has not been duplicated.
 
 The submitted archive was built with R 4.6.2 and that exact archive passed
 `R CMD check --as-cran --no-manual` on R-devel 4.7.0: zero errors, zero

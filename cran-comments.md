@@ -35,3 +35,12 @@ occur during package runtime or tests.
 ## Downstream dependencies
 
 This is a new package and has no known downstream reverse dependencies.
+
+## Documentation correction prepared after initial pretest
+
+CRAN's initial Windows and Debian pretests reported no errors or warnings.
+The incoming-feasibility note flagged relative README links to documentation
+excluded from the source archive. These links now use public absolute HTTPS
+URLs. Atalan and Yaman are the surnames of the cited authors, not misspellings.
+This correction is prepared for the ongoing review; no duplicate submission
+has been made while the first submission awaits manual inspection.
