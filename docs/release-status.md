@@ -1,15 +1,16 @@
 # Release status
 
-Version: 0.1.0. This file records verified states, not intended outcomes.
+Verified on 30 November 2026, version 0.1.0.
 
 | Channel | Status |
 |---|---|
-| R source and local package | Implemented; validation in progress |
-| GitHub successor repository | Publication pending validation |
-| CRAN | Not yet submitted or accepted |
-| Python package | Planned after R validation |
+| R source and local package | Implemented; 90 assertions passed; 500-dataset calibration completed |
+| GitHub | Published at [selimyaman/protectBayes](https://github.com/selimyaman/protectBayes) |
+| Documentation | Published at [GitHub Pages](https://selimyaman.github.io/protectBayes/) |
+| CRAN | Not yet submitted or accepted; final release gates in progress |
+| Python | Implementation and tests in progress |
 | PyPI | Not yet submitted or published |
 
-The published articles describe the methodology; they do not certify this
-new implementation. Release checks and known limitations are recorded in
-validation.md. Registry publication will be reported only after confirmation.
+The published articles describe the methodology; they do not certify this new
+implementation. See validation.md for observed results and limitations. Registry
+submission and acceptance are distinct from GitHub publication.
