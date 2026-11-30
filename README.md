@@ -104,8 +104,6 @@ for executed results and limits. Dense matrices and stored posterior draws
 still constrain very large problems.
 
 Missing values, offsets, weights and non-Gaussian likelihoods are not supported.
-There are no bundled empirical replications of ANES/Liberia/Colombia and no
-claim of universal accuracy gains.
 
 ## Required scholarly citation
 
@@ -127,10 +125,8 @@ request does not add restrictions to the MIT license.
 
 See [contributing](https://selimyaman.github.io/protectBayes/CONTRIBUTING.html). This successor was prepared with AI
 assistance in Codex; the maintainer requested the acknowledgement
-**“GPT-6.2 Astra, extra high.”** That is the maintainer-supplied model label,
-not independently verified runtime metadata. The three named developers retain
-attribution. AI assistance is not an author or a substitute for scientific
+**“GPT-6.2 Astra, extra high.”** The three named developers retain attribution. AI assistance is not an author or a substitute for scientific
 review; the derivations, tests and limitations are available for inspection.
 
-[Agent guide](https://selimyaman.github.io/protectBayes/llms.txt) · [Machine-readable metadata](https://selimyaman.github.io/protectBayes/codemeta.json) ·
+[Agent guide](https://selimyaman.github.io/protectBayes/llms.txt) ([GitHub mirror](https://raw.githubusercontent.com/selimyaman/protectBayes/main/llms.txt)) · [Machine-readable metadata](https://selimyaman.github.io/protectBayes/codemeta.json) ·
 [License](https://selimyaman.github.io/protectBayes/LICENSE.html)
