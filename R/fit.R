@@ -1,13 +1,14 @@
-#' Bayesian Partially Protected Gaussian Regression
+#' Bayesian Partially Protected Regression
 #'
-#' Multiple-chain Gibbs samplers for the BPL hierarchy and the fixed-penalty
+#' Multiple-chain posterior samplers for the BPL hierarchy and the fixed-penalty
 #' BPEN prior. Protection is resolved by exact model-matrix column names or
 #' complete formula term names. No predictor is silently discarded.
 #'
 #' @param formula Two-sided model formula, or NULL when supplying `x` and `y`.
-#' @param data Data frame for the formula. Missing values cause an error.
+#' @param data Data frame for the formula.
 #' @param x Finite numeric predictor matrix; data frames must be all numeric.
-#' @param y Finite numeric response vector.
+#' @param y Numeric response vector: continuous for Gaussian, 0/1 for
+#'   binomial, and nonnegative integers for Poisson.
 #' @param protected Character vector of columns or formula terms to protect.
 #'   A factor term protects all its encoded contrast columns.
 #' @param draws Number of retained draws per chain (after warmup and thinning).
@@ -18,7 +19,8 @@
 #' @param standardize Scale predictors by training sample standard deviations.
 #'   Priors apply on this scale. Coefficients are returned on the original scale.
 #' @param intercept Include an intercept in matrix mode. Formula mode follows
-#'   the formula. The intercept has a flat prior and is never penalized.
+#'   the formula. The intercept has a flat prior for Gaussian fits and a
+#'   proper normal prior for binomial or Poisson fits.
 #' @param variance_prior Length-two positive vector: shape and scale of the
 #'   inverse-gamma prior on residual variance. Default `c(2,1)` has mean 1;
 #'   this is an explicit response-unit prior, not a universally weak choice.
@@ -32,6 +34,22 @@
 #'   `-ridge * beta^2 / 2` on unprotected coefficients.
 #' @param protected_sd Positive BPEN normal prior standard deviation on
 #'   protected coefficients, independent of residual variance. Default 100.
+#'
+#' @param offset Known additive offset on the linear-predictor scale, one
+#'   value per input row. Formula fits may also use offset(); the two
+#'   components are added if both are present.
+#' @param weights Positive weights, one per input row. Gaussian weights are
+#'   relative precisions, with conditional variance sigma^2 / weights.
+#'   For binomial and Poisson they must be positive integers and represent
+#'   replicated rows. Survey weights are not supported.
+#' @param na.action Missing-data action. Defaults to stats::na.fail; use
+#'   stats::na.omit to fit complete cases. There is no imputation.
+#' @param family One of "gaussian" (default, identity link), "binomial"
+#'   (logit; one Bernoulli trial per row), or "poisson" (log link).
+#'   An R family object with one of these exact family/link pairs is accepted.
+#' @param intercept_sd Positive standard deviation of the proper normal
+#'   intercept prior for binomial or Poisson fits (at the centered design).
+#'   It is not used for Gaussian fits.
 #'
 #' @details
 #' `protect_lasso()` uses `beta[j] | v[j], s ~ N(0,s*v[j])`, with
@@ -49,13 +67,19 @@
 #' Setting `lasso=0` gives ridge; at least one penalty must be positive if
 #' any coefficient is unprotected. All-protected models are allowed.
 #'
-#' Both samplers integrate out a flat intercept during slope/variance updates
-#' and then draw it conditionally for each retained iteration. The proper
-#' variance prior makes even constant-response data well-defined. Inspect
-#' diagnostics before inference. Gaussian continuous outcomes only.
+#' The Gaussian samplers integrate out a flat intercept during slope/variance
+#' updates and then draw it conditionally. The proper variance prior makes even
+#' constant-response data well-defined. In binomial and Poisson fits there is
+#' no fitted residual scale. BPL uses the same hierarchical variance mixtures
+#' with slope variance equal to the local variance, on the link scale. BPEN
+#' uses its same fixed-penalty prior on the link scale. Both use elliptical
+#' slice sampling for the coefficients, Gibbs draws for latent scales or rates,
+#' and a proper normal intercept prior. The discrete model extensions are not
+#' the Gaussian samplers from the cited papers. Inspect convergence diagnostics
+#' and prior sensitivity before inference.
 #'
 #' @return A `protect_fit` object with original-scale `beta` draws
-#'   (draw x chain x coefficient), `sigma` draws, BPL `lambda` draws when
+#'   (draw x chain x coefficient), Gaussian-only `sigma` draws, BPL `lambda` draws when
 #'   identified, saved training design, sampler settings and chain seeds.
 #' @references
 #' Yaman, Atalan and Gill (2024), <doi:10.1016/j.electstud.2023.102730>.
@@ -76,10 +100,13 @@ protect_lasso <- function(formula = NULL, data = NULL, x = NULL, y = NULL,
                           protected = character(), draws = 1000, warmup = 1000,
                           chains = 4, thin = 1, seed = 123, standardize = TRUE,
                           intercept = TRUE, variance_prior = c(2, 1),
-                          lambda_prior = c(1, 0.1), protected_rate = 1) {
+                          lambda_prior = c(1, 0.1), protected_rate = 1,
+                          offset = NULL, weights = NULL, na.action = stats::na.fail,
+                          family = "gaussian", intercept_sd = 5) {
   .fit(formula, data, x, y, protected, draws, warmup, chains, thin, seed,
        standardize, intercept, variance_prior, "lasso", lambda_prior,
-       protected_rate, 1, 0, 100, match.call())
+       protected_rate, 1, 0, 100, match.call(), offset, weights, na.action,
+       family, intercept_sd)
 }
 
 #' @rdname protect_lasso
@@ -88,19 +115,25 @@ protect_elastic_net <- function(formula = NULL, data = NULL, x = NULL, y = NULL,
                                 protected = character(), draws = 1000, warmup = 1000,
                                 chains = 4, thin = 1, seed = 123, standardize = TRUE,
                                 intercept = TRUE, variance_prior = c(2, 1),
-                                lasso = 1, ridge = 1, protected_sd = 100) {
+                                lasso = 1, ridge = 1, protected_sd = 100,
+                                offset = NULL, weights = NULL, na.action = stats::na.fail,
+                                family = "gaussian", intercept_sd = 5) {
   .fit(formula, data, x, y, protected, draws, warmup, chains, thin, seed,
        standardize, intercept, variance_prior, "elastic_net", c(1, 0.1),
-       1, lasso, ridge, protected_sd, match.call())
+       1, lasso, ridge, protected_sd, match.call(), offset, weights, na.action,
+       family, intercept_sd)
 }
 
 .fit <- function(formula, data, x, y, protected, draws, warmup, chains, thin,
                  seed, standardize, intercept, variance_prior, method,
-                 lambda_prior, protected_rate, lasso, ridge, protected_sd, call) {
+                 lambda_prior, protected_rate, lasso, ridge, protected_sd, call,
+                 offset, weights, na.action, family, intercept_sd) {
+  family <- .family_name(family)
+  .scalar(intercept_sd, "intercept_sd", 0, strict = TRUE)
   for (nm in c("draws", "chains", "thin")) .scalar(get(nm), nm, 1, integer = TRUE)
   .scalar(warmup, "warmup", 0, integer = TRUE)
   .scalar(warmup + draws * thin, "total iterations", 1, integer = TRUE)
-  for (nm in c("variance_prior", "lambda_prior")) {
+  for (nm in c(if (family == "gaussian") "variance_prior", "lambda_prior")) {
     v <- get(nm)
     if (!is.numeric(v) || length(v) != 2L || any(!is.finite(v) | v <= 0))
       stop(nm, " must contain two positive finite parameters", call. = FALSE)
@@ -108,32 +141,39 @@ protect_elastic_net <- function(formula = NULL, data = NULL, x = NULL, y = NULL,
   .scalar(protected_rate, "protected_rate", 0, strict = TRUE)
   .scalar(protected_sd, "protected_sd", 0, strict = TRUE)
   .scalar(lasso, "lasso", 0); .scalar(ridge, "ridge", 0)
-  d <- .design(formula, data, x, y, protected, standardize, intercept)
+  d <- .design(formula, data, x, y, protected, standardize, intercept,
+               offset, weights, na.action, family)
   if (method == "elastic_net" && lasso == 0 && ridge == 0 && any(!d$protected))
     stop("At least one penalty must be positive for unprotected predictors", call. = FALSE)
   out <- .with_seed(seed, {
     seeds <- sample.int(.Machine$integer.max, chains)
-    ans <- lapply(seeds, function(s) .with_seed(s, .chain(d, draws, warmup, thin,
-        method, variance_prior, lambda_prior, protected_rate, lasso, ridge, protected_sd)))
+    ans <- lapply(seeds, function(s) .with_seed(s, {
+      if (family == "gaussian")
+        .chain(d, draws, warmup, thin, method, variance_prior, lambda_prior,
+               protected_rate, lasso, ridge, protected_sd)
+      else
+        .glm_chain(d, draws, warmup, thin, method, lambda_prior, protected_rate,
+                   lasso, ridge, protected_sd, family, intercept_sd)
+    }))
     list(ans = ans, seeds = seeds)
   })
   names_beta <- c(if (d$intercept) "(Intercept)", d$names)
   beta <- array(NA_real_, c(draws, chains, length(names_beta)),
                 dimnames = list(NULL, paste0("chain", seq_len(chains)), names_beta))
-  sigma <- matrix(NA_real_, draws, chains)
-  lambda <- if (method == "lasso" && any(!d$protected)) sigma else NULL
+  sigma <- if (family == "gaussian") matrix(NA_real_, draws, chains)
+  lambda <- if (method == "lasso" && any(!d$protected)) matrix(NA_real_, draws, chains)
   for (k in seq_len(chains)) {
     beta[, k, ] <- out$ans[[k]]$beta
-    sigma[, k] <- out$ans[[k]]$sigma
+    if (!is.null(sigma)) sigma[, k] <- out$ans[[k]]$sigma
     if (!is.null(lambda)) lambda[, k] <- out$ans[[k]]$lambda
   }
   structure(list(beta = beta, sigma = sigma, lambda = lambda, design = d,
-    method = method, call = call, chain_seeds = out$seeds,
+    method = method, family = family, call = call, chain_seeds = out$seeds,
     settings = list(draws = draws, warmup = warmup, chains = chains, thin = thin,
       seed = seed, variance_prior = variance_prior, lambda_prior = lambda_prior,
       protected_rate = protected_rate, lasso = lasso, ridge = ridge,
-      protected_sd = protected_sd),
-    provenance = list(package_version = "0.1.0", R_version = R.version.string,
+      protected_sd = protected_sd, intercept_sd = intercept_sd),
+    provenance = list(package_version = as.character(utils::packageVersion("protectBayes")), R_version = R.version.string,
                       rng_kind = RNGkind())), class = "protect_fit")
 }
 

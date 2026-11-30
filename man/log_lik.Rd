@@ -2,20 +2,27 @@
 % Please edit documentation in R/methods.R
 \name{log_lik}
 \alias{log_lik}
-\title{Pointwise Gaussian Log Likelihood}
+\title{Pointwise Log Likelihood}
 \usage{
-log_lik(object, newdata = NULL, y = NULL)
+log_lik(object, newdata = NULL, y = NULL, offset = NULL, weights = NULL)
 }
 \arguments{
-\item{object}{A \code{protect_fit}.}
+\item{object}{A fitted protect_fit.}
 
-\item{newdata}{Optional new predictors. Supply \code{y} when using newdata.}
+\item{newdata}{Optional new predictors. Supply y when using newdata.}
 
 \item{y}{Optional observed responses, one per prediction row.}
+
+\item{offset}{Explicit prediction offsets; see \code{\link[=posterior_epred]{posterior_epred()}}.}
+
+\item{weights}{Optional observation weights; see \code{\link[=posterior_predict]{posterior_predict()}}.
+Stored weights are used for the training design by default.}
 }
 \value{
-A draws-by-observations matrix suitable for downstream LOO tools.
+A draws-by-observations matrix. For discrete models, each frequency
+weight multiplies the log likelihood of the corresponding observation.
+A weighted row is one group in this output, not separate LOO units.
 }
 \description{
-Pointwise Gaussian Log Likelihood
+Pointwise Log Likelihood
 }

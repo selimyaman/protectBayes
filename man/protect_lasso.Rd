@@ -3,7 +3,7 @@
 \name{protect_lasso}
 \alias{protect_lasso}
 \alias{protect_elastic_net}
-\title{Bayesian Partially Protected Gaussian Regression}
+\title{Bayesian Partially Protected Regression}
 \usage{
 protect_lasso(
   formula = NULL,
@@ -20,7 +20,12 @@ protect_lasso(
   intercept = TRUE,
   variance_prior = c(2, 1),
   lambda_prior = c(1, 0.1),
-  protected_rate = 1
+  protected_rate = 1,
+  offset = NULL,
+  weights = NULL,
+  na.action = stats::na.fail,
+  family = "gaussian",
+  intercept_sd = 5
 )
 
 protect_elastic_net(
@@ -39,17 +44,23 @@ protect_elastic_net(
   variance_prior = c(2, 1),
   lasso = 1,
   ridge = 1,
-  protected_sd = 100
+  protected_sd = 100,
+  offset = NULL,
+  weights = NULL,
+  na.action = stats::na.fail,
+  family = "gaussian",
+  intercept_sd = 5
 )
 }
 \arguments{
 \item{formula}{Two-sided model formula, or NULL when supplying \code{x} and \code{y}.}
 
-\item{data}{Data frame for the formula. Missing values cause an error.}
+\item{data}{Data frame for the formula.}
 
 \item{x}{Finite numeric predictor matrix; data frames must be all numeric.}
 
-\item{y}{Finite numeric response vector.}
+\item{y}{Numeric response vector: continuous for Gaussian, 0/1 for
+binomial, and nonnegative integers for Poisson.}
 
 \item{protected}{Character vector of columns or formula terms to protect.
 A factor term protects all its encoded contrast columns.}
@@ -68,7 +79,8 @@ A factor term protects all its encoded contrast columns.}
 Priors apply on this scale. Coefficients are returned on the original scale.}
 
 \item{intercept}{Include an intercept in matrix mode. Formula mode follows
-the formula. The intercept has a flat prior and is never penalized.}
+the formula. The intercept has a flat prior for Gaussian fits and a
+proper normal prior for binomial or Poisson fits.}
 
 \item{variance_prior}{Length-two positive vector: shape and scale of the
 inverse-gamma prior on residual variance. Default \code{c(2,1)} has mean 1;
@@ -79,6 +91,26 @@ global squared Lasso rate. Only unprotected local variances update it.}
 
 \item{protected_rate}{Positive fixed exponential rate for protected BPL
 local variances. Default 1 reproduces the papers' Gamma(1,1) variance prior.}
+
+\item{offset}{Known additive offset on the linear-predictor scale, one
+value per input row. Formula fits may also use offset(); the two
+components are added if both are present.}
+
+\item{weights}{Positive weights, one per input row. Gaussian weights are
+relative precisions, with conditional variance sigma^2 / weights.
+For binomial and Poisson they must be positive integers and represent
+replicated rows. Survey weights are not supported.}
+
+\item{na.action}{Missing-data action. Defaults to stats::na.fail; use
+stats::na.omit to fit complete cases. There is no imputation.}
+
+\item{family}{One of "gaussian" (default, identity link), "binomial"
+(logit; one Bernoulli trial per row), or "poisson" (log link).
+An R family object with one of these exact family/link pairs is accepted.}
+
+\item{intercept_sd}{Positive standard deviation of the proper normal
+intercept prior for binomial or Poisson fits (at the centered design).
+It is not used for Gaussian fits.}
 
 \item{lasso}{Nonnegative BPEN L1 \strong{rate}, the reciprocal of Appendix 2's
 Laplace scale lambda1. Larger values imply stronger shrinkage.}
@@ -91,11 +123,11 @@ protected coefficients, independent of residual variance. Default 100.}
 }
 \value{
 A \code{protect_fit} object with original-scale \code{beta} draws
-(draw x chain x coefficient), \code{sigma} draws, BPL \code{lambda} draws when
+(draw x chain x coefficient), Gaussian-only \code{sigma} draws, BPL \code{lambda} draws when
 identified, saved training design, sampler settings and chain seeds.
 }
 \description{
-Multiple-chain Gibbs samplers for the BPL hierarchy and the fixed-penalty
+Multiple-chain posterior samplers for the BPL hierarchy and the fixed-penalty
 BPEN prior. Protection is resolved by exact model-matrix column names or
 complete formula term names. No predictor is silently discarded.
 }
@@ -115,10 +147,16 @@ different from the residual-scaled, hierarchical BPL model above.
 Setting \code{lasso=0} gives ridge; at least one penalty must be positive if
 any coefficient is unprotected. All-protected models are allowed.
 
-Both samplers integrate out a flat intercept during slope/variance updates
-and then draw it conditionally for each retained iteration. The proper
-variance prior makes even constant-response data well-defined. Inspect
-diagnostics before inference. Gaussian continuous outcomes only.
+The Gaussian samplers integrate out a flat intercept during slope/variance
+updates and then draw it conditionally. The proper variance prior makes even
+constant-response data well-defined. In binomial and Poisson fits there is
+no fitted residual scale. BPL uses the same hierarchical variance mixtures
+with slope variance equal to the local variance, on the link scale. BPEN
+uses its same fixed-penalty prior on the link scale. Both use elliptical
+slice sampling for the coefficients, Gibbs draws for latent scales or rates,
+and a proper normal intercept prior. The discrete model extensions are not
+the Gaussian samplers from the cited papers. Inspect convergence diagnostics
+and prior sensitivity before inference.
 }
 \examples{
 set.seed(4)
