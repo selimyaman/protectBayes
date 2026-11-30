@@ -65,6 +65,7 @@ object. R/Python draws agree in distribution, not bit for bit.
 
 **Which coefficients did you protect?** A posterior interval plot separates
 protected predictors from exploratory predictors in a partially protected Lasso.
+The intercept is omitted and slopes are shown in their original units.
 
 ![Posterior intervals for protected and exploratory slopes from simulated daily energy data](https://selimyaman.github.io/protectBayes/docs/figures/coefficients.png)
 

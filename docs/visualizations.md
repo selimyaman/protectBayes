@@ -18,7 +18,7 @@ These figures come from fitted protectBayes models, using a simulated daily ener
 <h2>Distinguish protected and exploratory terms</h2>
 <figure>
 <a href="figures/coefficients.svg"><img src="figures/coefficients.svg" alt="Posterior coefficient intervals from a partially protected Lasso fit, highlighting protected predictors separately from exploratory predictors."></a>
-<figcaption>Gaussian Lasso fit. The zero line gives every slope a common reference. Protection is assigned before fitting; it does not establish significance, absence of shrinkage, or causality.</figcaption>
+<figcaption>Gaussian Lasso fit. Intercept omitted so the slopes are legible; the zero line gives every slope a common reference. Coefficients are in original predictor units, so magnitude is not a ranking of feature importance. Protection is assigned before fitting; it does not establish significance, absence of shrinkage, or causality.</figcaption>
 </figure>
 </div>
 
@@ -27,7 +27,7 @@ These figures come from fitted protectBayes models, using a simulated daily ener
 <h2>Separate the mean from individual outcomes</h2>
 <figure>
 <a href="figures/predictions.svg"><img src="figures/predictions.svg" alt="Elastic net prediction along a temperature grid, with separate uncertainty bands for the expected response and for a new observation."></a>
-<figcaption>Gaussian elastic net fit. Weather varies along a new-data grid, other predictors are held fixed, and points show simulated held-out observations generated at those same settings.</figcaption>
+<figcaption>Gaussian elastic net fit. Temperature varies along a new-data grid, its squared term is recomputed, the other predictors are held fixed, and points show simulated held-out observations generated at those same settings.</figcaption>
 </figure>
 </div>
 
