@@ -89,3 +89,23 @@ test_that("discrete validation and finite separated fixtures", {
   expect_equal(protectBayes:::.glm_log_lik(c(-1000, 1000), c(1, 0), "poisson"),
     c(-1000, -Inf))
 })
+
+test_that("unprotected Poisson Lasso matches a marginal hierarchy grid", {
+  x <- c(-1, -0.8, -0.4, 0.1, 0.5, 0.9, 1.2, 1.5)
+  y <- c(0, 0, 1, 1, 2, 1, 3, 3)
+  lp <- c(2, 1.5)
+  grid <- expand.grid(b = seq(-5, 5, by = 0.04), l = seq(0.01, 5, by = 0.025))
+  eta <- outer(grid$b, x)
+  ll <- rowSums(matrix(stats::dpois(rep(y, each = nrow(grid)), exp(eta),
+                                   log = TRUE), nrow(grid)))
+  lp_b <- log(grid$l / 2) - grid$l * abs(grid$b)
+  # Change variables from the Gamma-distributed squared rate to the rate.
+  lp_l <- stats::dgamma(grid$l^2, lp[1], rate = lp[2], log = TRUE) + log(2 * grid$l)
+  lp <- ll + lp_b + lp_l
+  p <- exp(lp - max(lp)); p <- p / sum(p)
+  fit <- protect_lasso(x = matrix(x, ncol = 1), y = y, protected = character(),
+    intercept = FALSE, family = "poisson", standardize = FALSE,
+    lambda_prior = c(2, 1.5), draws = 2000, chains = 3, warmup = 500, seed = 197)
+  expect_lt(abs(unname(coef(fit)) - sum(p * grid$b)), 0.035)
+  expect_lt(abs(mean(fit$lambda) - sum(p * grid$l)), 0.035)
+})
