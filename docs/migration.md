@@ -25,9 +25,9 @@ and `fit$design$protected` to audit the actual decision. Protecting a main
 effect does not automatically protect every interaction containing it.
 
 Categorical variables are encoded rather than silently discarded. Missing
-values error rather than silently dropping rows. Clean or impute data before
-fitting, within training splits, and account for imputation uncertainty in the
-analysis. New factor levels at prediction time error explicitly.
+values error by default. Pass `na.action = na.omit` for complete-case fitting,
+or model/impute missingness separately within training splits and account for
+that uncertainty. New factor levels at prediction time error explicitly.
 
 The BPL default interprets protected Gamma(1,1) as a prior on local variance,
 which remains a fixed shrinkage prior. All-protected BPL is therefore not
@@ -37,6 +37,7 @@ hierarchical BPL. The `variance_prior` default is a proper inverse-gamma(2,1),
 not the old sampler's implicit improper prior. Set it deliberately in outcome
 units; inspect the mathematics and perform sensitivity analyses.
 
-The new interface supports Gaussian outcomes only. The later article discusses
-logistic models, but the original public code does not supply that implementation.
-Do not pass binary outcomes and interpret Gaussian fitted values as probabilities.
+Use `family = "binomial"` for binary 0/1 outcomes and `family = "poisson"`
+for counts. These new likelihoods are explicit opt-ins; Gaussian stays the default.
+Gaussian precision weights and discrete frequency weights are not survey-design
+weights. Use `offset()` or an explicit offset for a known linear predictor term.

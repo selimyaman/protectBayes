@@ -1,3 +1,12 @@
+# protectBayes (development)
+
+* Add fixed formula and explicit offsets, Gaussian relative precision weights,
+  and opt-in complete-case handling while preserving Gaussian defaults.
+* Add Bernoulli-logistic and Poisson-log likelihoods with integer frequency
+  weights, family-specific predictions and pointwise likelihoods.
+* Gaussian cross-validation can use offsets, precision weights and complete
+  cases; omitted rows remain aligned in its held-out prediction vector.
+
 # protectBayes 0.1.0
 
 * Improved second version of protectR, distributed as protectBayes, with all

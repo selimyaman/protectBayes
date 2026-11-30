@@ -7,7 +7,8 @@ citations, MIT licensing and the candid AI-assistance acknowledgement.
 
 Use independent posterior or conditional-moment validation for mathematical
 changes. Run testthat and R CMD check. Never call install.packages in package
-runtime or tests. Missing values and unsupported likelihoods must error.
+runtime or tests. Reject missing values by default; only explicitly requested
+complete-case handling may omit them. Unsupported likelihoods must error.
 Retain chain axes and training transformations. Do not present interval-based
 summaries as posterior inclusion probabilities or causal estimates.
 

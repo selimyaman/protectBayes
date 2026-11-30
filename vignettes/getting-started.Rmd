@@ -63,7 +63,8 @@ dim(posterior_predict(f,test))
 Use `cv_protect()` for fixed BPEN penalty grids, with preprocessing refitted
 inside training folds. The selected CV score is optimistic after tuning; an
 untouched test set or nested CV is required for performance assessment. Pass
-`fold_id` for group-aware splits. New factor levels and missing values error.
+`fold_id` for group-aware splits. New factor levels error. Fitting rejects missing values by default;
+`na.action = na.omit` explicitly fits the complete rows.
 
 ```{r plot, fig.width=7, fig.height=3.5}
 plot(f)

@@ -16,7 +16,8 @@ distributed under the new package name `protectBayes`. It expands protectR with
 Bayesian partially protected Lasso **and elastic net**, updated mathematical
 implementation, richer documentation, reproducible workflows and extensive tests.
 This second-generation package starts its own release series at version 0.1.0.
-It supports Gaussian outcomes; logistic regression is not implemented.
+The development version also supports Bernoulli-logistic and Poisson-log models.
+These are extensions to the Gaussian methods in the original papers.
 
 ## Install
 
@@ -73,8 +74,8 @@ object. R/Python draws agree in distribution, not bit for bit.
   identification or better prediction. Continuous shrinkage is not discrete
   variable selection. Inspect diagnostics and prior sensitivity.
 
-The default residual prior is inverse-gamma(2,1), with mean variance 1 in
-response units. Change `variance_prior` when that scale is unsuitable.
+The default Gaussian residual prior is inverse-gamma(2,1), with mean variance 1
+in squared response units. Change `variance_prior` when that scale is unsuitable.
 
 ## Tune without test leakage
 
@@ -95,7 +96,7 @@ are not implemented. Unseen factor levels produce a clear error.
 
 ## Reliability and scope
 
-The package uses exact Gibbs conditionals, Cholesky solves, an auxiliary
+For Gaussian models, the package uses exact Gibbs conditionals, Cholesky solves, an auxiliary
 Gaussian sampler for p>n, local RNG state, multiple chains, and established
 rank-normalized diagnostics from `posterior`. Tests include independent
 numerical posterior integration, conditional moments, data/schema handling,
@@ -103,7 +104,30 @@ original-unit prediction and leakage checks. See [validation](https://selimyaman
 for executed results and limits. Dense matrices and stored posterior draws
 still constrain very large problems.
 
-Missing values, offsets, weights and non-Gaussian likelihoods are not supported.
+### Offsets, missing rows, weights and other outcomes
+
+```r
+# Binary y (0 or 1): expected predictions are event probabilities.
+# protect_lasso(y ~ theory + exploratory, binary_data, family = "binomial")
+
+# Counts with known exposure: predictions are expected counts at that exposure.
+# protect_elastic_net(events ~ theory + offset(log(exposure)), count_data,
+#                     family = "poisson", na.action = na.omit)
+```
+
+* Use formula `offset()` or an explicit `offset` vector (the two add).
+  An offset is fixed, on the linear predictor scale, and has no fitted coefficient.
+* The default rejects missing training values; `na.action = na.omit` opts
+  into complete-case fitting. Omitted rows are recorded. This is not imputation.
+* Gaussian `weights` specify known relative observation precision:
+  `Var(y[i]) = sigma^2 / weights[i]`. Binomial and Poisson weights are positive
+  integer frequency counts. None is a complex-survey weight.
+* For prediction with explicit offsets, supply them for new rows too. Use
+  formula offsets for automatic evaluation in `newdata`. Prediction requires
+  complete predictors; new Gaussian precision weights default to one.
+* `cv_protect()` remains Gaussian with MSE, optionally weighted. Non-Gaussian
+  models have no residual scale parameter and use proper intercept priors.
+  Inspect R-hat, effective sample sizes and posterior predictive checks.
 
 ## Required scholarly citation
 
