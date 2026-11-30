@@ -1,15 +1,16 @@
 # Release status
 
-Verified on 30 November 2026, version 0.1.0.
+On 30 November 2026 the R development version is `0.1.0.9000`. The Gaussian-only `0.1.0` archive is under CRAN review.
 
 | Channel | Status |
 |---|---|
-| R source and local package | Implemented; 90 assertions passed; 500-dataset calibration completed |
-| GitHub | Published at [selimyaman/protectBayes](https://github.com/selimyaman/protectBayes) |
-| Documentation | Published at [GitHub Pages](https://selimyaman.github.io/protectBayes/) |
-| CRAN | Submitted and confirmed; automated Windows/Debian pretests completed; manual review pending |
-| Python | Published at [selimyaman/protectbayes-python](https://github.com/selimyaman/protectbayes-python); 29 tests and cross-platform CI passed |
-| PyPI | [Python distributions on PyPI](https://pypi.org/project/protectbayes/#history); first published as 0.1.0.dev1 |
+| R development version | [Public source](https://github.com/selimyaman/protectBayes). All 182 test assertions passed. [R checks on Linux, Windows and macOS, including a separate job for the published examples](https://github.com/selimyaman/protectBayes/actions/runs/46426129608). |
+| Documentation | [Worked examples and installation](https://selimyaman.github.io/protectBayes/) |
+| CRAN | Windows and Debian pretests completed. Manual review is pending. |
+| Python | [Development release 0.1.0.dev2 on PyPI](https://pypi.org/project/protectbayes/0.1.0.dev2/). The release passed 47 tests. |
+| R-universe | The [public registry](https://github.com/selimyaman/selimyaman.r-universe.dev) lists this package. Use the R development installation instructions above until a built package appears in the registry. |
+
+## Submitted CRAN archive
 
 The CRAN form confirmed: "The package has been uploaded successfully to CRAN
 submission team." This is submission confirmation, not acceptance or a CRAN
@@ -34,6 +35,4 @@ new submission and unable to verify current time. The latter was absent from
 the current-R CI check. See `validation/r-current-source-check.txt` for the
 recorded archive check.
 
-The published articles describe the methodology; they do not certify this new
-implementation. See validation.md for observed results and limitations. Registry
-submission and acceptance are distinct from GitHub publication.
+The [validation guide](validation.md) reports the simulation checks and their scope.
