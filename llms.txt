@@ -10,6 +10,8 @@ The count and binary examples use the GitHub development version. Each recipe pi
 
 ## Worked examples
 
+- [Field notes: seven real-data comparisons, with R and Python scripts](docs/field-notes.md)
+
 - [Give two predictors a separate prior](docs/protect-two-predictors.md)
 - [Predict counts with unequal exposures](docs/poisson-exposure.md)
 - [Compare priors on held-out ANES respondents](docs/anes-vote.md)

@@ -19,6 +19,8 @@ This second-generation package starts its own release series at version 0.1.0.
 The development version (0.1.0.9000) also supports Bernoulli-logistic and Poisson-log models.
 These are extensions to the Gaussian methods in the original papers.
 
+[Field notes: seven real-data tutorials in R and Python](https://selimyaman.github.io/protectBayes/docs/field-notes.html)
+
 ## Install
 
 Until a CRAN release is confirmed, install from GitHub:

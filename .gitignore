@@ -5,3 +5,4 @@
 *.tar.gz
 .DS_Store
 _site/
+/fieldnotes-output/
