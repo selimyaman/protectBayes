@@ -140,6 +140,14 @@ protect_elastic_net <- function(formula = NULL, data = NULL, x = NULL, y = NULL,
 .chain <- function(d, draws, warmup, thin, method, vp, lp, protected_rate,
                    lasso, ridge, protected_sd) {
   X <- d$X; y <- d$y; n <- d$n; p <- d$p; reg <- !d$protected
+  w <- d$weights
+  sw <- if (is.null(w)) n else sum(w)
+  if (!is.null(w) && !all(w == 1)) {
+    # Whiten the centred design for known relative observation precisions.
+    root_w <- sqrt(w)
+    X <- X * root_w
+    y <- y * root_w
+  }
   XX <- if (p <= n) crossprod(X) else NULL
   Xy <- drop(crossprod(X, y))
   beta <- stats::rnorm(p)
@@ -172,7 +180,7 @@ protect_elastic_net <- function(formula = NULL, data = NULL, x = NULL, y = NULL,
     if (i > warmup && (i - warmup) %% thin == 0L) {
       k <- (i - warmup) %/% thin
       raw <- beta / d$scale
-      B[k, ] <- c(if (d$intercept) stats::rnorm(1, d$y_center, sqrt(s/n)) - sum(d$center * raw), raw)
+      B[k, ] <- c(if (d$intercept) stats::rnorm(1, d$y_center, sqrt(s/sw)) - sum(d$center * raw), raw)
       S[k] <- sqrt(s); L[k] <- sqrt(lam2)
     }
   }

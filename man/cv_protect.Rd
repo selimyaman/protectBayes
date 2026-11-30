@@ -11,13 +11,16 @@ cv_protect(
   folds = 5,
   fold_id = NULL,
   seed = 123,
-  ...
+  ...,
+  offset = NULL,
+  weights = NULL,
+  na.action = stats::na.fail
 )
 }
 \arguments{
 \item{formula}{Two-sided formula.}
 
-\item{data}{Complete data frame.}
+\item{data}{Data frame.}
 
 \item{grid}{Data frame with nonnegative \code{lasso} and \code{ridge} columns. Lasso
 is a rate, not the paper's scale parameter.}
@@ -28,6 +31,15 @@ is a rate, not the paper's scale parameter.}
 for grouped splits. This routine does not implement rolling time splits.}
 
 \item{seed}{Reproducibility seed; the caller's RNG state is preserved.}
+
+\item{offset}{Optional additive offset vector, one per input row. Formula
+offset terms are also included.}
+
+\item{weights}{Optional positive Gaussian precision weights for fitting and
+relative weighting of held-out errors. These are not survey weights.}
+
+\item{na.action}{\code{na.fail} (default), \code{na.omit}, or \code{na.exclude}.
+Omitted rows get NA predictions and do not enter held-out scores.}
 
 \item{...}{Arguments passed to \code{protect_elastic_net()}, including protected,
 draws, warmup, chains and prior settings. Do not supply its penalties or seed.}

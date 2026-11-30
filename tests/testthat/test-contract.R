@@ -64,7 +64,7 @@ test_that("input failures are explicit", {
   expect_error(protect_lasso(y~a+b,d,seed=NA_real_),"seed")
   expect_error(protect_lasso(y~a+b,d,standardize=NA),"standardize")
   expect_error(protect_elastic_net(y~a+b,d,lasso=0,ridge=0),"positive")
-  expect_error(protect_lasso(y~a+b+offset(c),d),"Offsets")
+  expect_error(protect_lasso(y~a+b,d,offset=1),"one value")
   d$a[1] <- NA; expect_error(protect_lasso(y~a+b,d),"missing")
   d$a[1] <- Inf; expect_error(protect_lasso(y~a+b,d),"finite")
   d$a <- 1; expect_error(protect_lasso(y~a+b,d),"Constant")
