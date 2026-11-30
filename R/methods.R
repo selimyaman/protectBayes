@@ -193,30 +193,3 @@ log_lik <- function(object, newdata = NULL, y = NULL, offset = NULL, weights = N
   sd <- as.vector(outer(as.vector(object$sigma), 1/sqrt(w)))
   matrix(stats::dnorm(obs, as.vector(eta), sd, log = TRUE), nrow(eta))
 }
-
-#' Plot Coefficient Intervals or Trace Draws
-#' @param x A `protect_fit`.
-#' @param type `"intervals"` or `"trace"`.
-#' @param parameter Coefficient name for a trace plot.
-#' @param level Credible interval probability.
-#' @param ... Further graphical arguments.
-#' @return The fit, invisibly.
-#' @export
-plot.protect_fit <- function(x, type = c("intervals", "trace"),
-                             parameter = dimnames(x$beta)[[3]][1], level = 0.95, ...) {
-  type <- match.arg(type)
-  if (type == "trace") {
-    j <- match(parameter, dimnames(x$beta)[[3]])
-    if (is.na(j)) stop("Unknown parameter", call. = FALSE)
-    graphics::matplot(x$beta[, , j, drop = FALSE][, , 1], type = "l",
-                      xlab = "Retained draw", ylab = parameter, ...)
-  } else {
-    s <- summary(x, level = level)
-    graphics::plot(s$mean, seq_len(nrow(s)), xlim = range(s$lower, s$upper),
-                   yaxt = "n", xlab = "Coefficient", ylab = "", ...)
-    graphics::axis(2, at = seq_len(nrow(s)), labels = s$term, las = 1)
-    graphics::segments(s$lower, seq_len(nrow(s)), s$upper, seq_len(nrow(s)))
-    graphics::abline(v = 0, lty = 2, col = "grey")
-  }
-  invisible(x)
-}

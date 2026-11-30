@@ -1,0 +1,16 @@
+.viz-hero{padding:clamp(1.5rem,4vw,3.25rem);background:#102d40;color:#eff9fc;border-radius:22px;border-top:5px solid #5ac9ba}
+.viz-kicker{font-size:.75rem;letter-spacing:.14em;font-weight:800;text-transform:uppercase;color:#0c685d;margin:0 0 .35rem}
+.viz-hero .viz-kicker{color:#91e6db}
+.viz-hero h2{color:#fff;line-height:1.07;max-width:13em;margin:.35rem 0 .85rem;font-size:clamp(2.05rem,6vw,3.6rem);letter-spacing:-.045em}
+.viz-hero > p:not(.viz-kicker){color:#cee5ed;max-width:45ch}
+.viz-index{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.5rem}
+.viz-index a{background:#1e4357;color:#ecfbff;padding:.44rem .72rem;border:1px solid #426577;border-radius:8px;text-decoration:none;font-size:.9rem}
+.viz-index a:hover,.viz-index a:focus-visible{background:#2a5368;text-decoration:underline}
+.viz-index a span{font-variant-numeric:tabular-nums;font-weight:700;color:#91e6db;margin-right:.35rem}
+.viz-section{scroll-margin-top:1.25rem;margin:2.8rem 0 3.15rem}
+.viz-section h2{margin:.45rem 0 .9rem;font-size:clamp(1.45rem,3.5vw,2.1rem);letter-spacing:-.03em}
+.viz-section figure{margin:0;border:1px solid #d6e4ec;border-radius:14px;background:#fff;overflow:hidden}
+.viz-section figure a{display:block}
+.viz-section figure img{display:block;width:100%;height:auto}
+.viz-section figcaption{font-size:.92rem;background:#f0f6f8;padding:.8rem 1.1rem;border-top:1px solid #d6e4ec}
+.viz-section .viz-secondary{margin-top:1rem}
