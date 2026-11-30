@@ -19,11 +19,12 @@
 as_draws <- function(object) {
   if (!inherits(object, "protect_fit")) stop("object must be a protect_fit", call. = FALSE)
   dm <- dim(object$beta)
-  nms <- c(paste0("beta:", dimnames(object$beta)[[3]]), "sigma", if (!is.null(object$lambda)) "lambda")
+  nms <- c(paste0("beta:", dimnames(object$beta)[[3]]),
+           if (!is.null(object$sigma)) "sigma", if (!is.null(object$lambda)) "lambda")
   a <- array(NA_real_, c(dm[1:2], length(nms)), dimnames = list(NULL, NULL, nms))
   a[, , seq_len(dm[3])] <- object$beta
-  a[, , dm[3] + 1L] <- object$sigma
-  if (!is.null(object$lambda)) a[, , dm[3] + 2L] <- object$lambda
+  if (!is.null(object$sigma)) a[, , "sigma"] <- object$sigma
+  if (!is.null(object$lambda)) a[, , "lambda"] <- object$lambda
   posterior::as_draws_array(a)
 }
 #' @rdname as_draws
@@ -51,12 +52,17 @@ summary.protect_fit <- function(object, level = 0.95, ...) {
 }
 #' @export
 print.protect_fit <- function(x, ...) {
-  cat("protectBayes: Gaussian", if (x$method == "lasso") "BPL" else "BPEN", "\n")
+  family <- .fit_family(x)
+  label <- c(gaussian = "Gaussian", binomial = "Binomial", poisson = "Poisson")[[family]]
+  cat("protectBayes:", label, if (x$method == "lasso") "BPL" else "BPEN", "\n")
   cat(x$design$n, "observations;", x$design$p, "predictors;", sum(x$design$protected), "protected\n")
   cat(x$settings$chains, "chains x", x$settings$draws, "retained draws\n")
   print(stats::coef(x))
   cat("Inspect summary() and diagnostics() before inference.\n")
   invisible(x)
+}
+.fit_family <- function(object) {
+  if (is.null(object$family)) "gaussian" else object$family
 }
 .flat_beta <- function(object) {
   matrix(object$beta, ncol = dim(object$beta)[3],
@@ -78,65 +84,114 @@ print.protect_fit <- function(x, ...) {
 #'   mean) or `"prediction"` (also includes observation noise).
 #' @param level Interval probability.
 #' @param seed Seed for posterior predictive noise, preserving the caller RNG.
+#' @param offset Explicit link-scale offsets for newdata if required by the fit.
+#'   Formula offsets are obtained from newdata. With no newdata, the stored
+#'   training offsets are always used. For training data, fitted values and
+#'   residuals are padded with NA for na.exclude; posterior matrices and
+#'   predict() contain only retained training rows.
+#' @param weights Optional observation weights. Gaussian posterior predictive
+#'   variance is sigma^2 / weights. Default weights are the fitted weights for
+#'   training predictions and one for new observations. For discrete models,
+#'   frequency weights do not change the distribution of a single new draw.
 #' @param ... Unused.
 #' @return `predict()` gives a vector of posterior mean predictions, or a
 #'   matrix with `fit`, `lower` and `upper`. `posterior_epred()` returns expected
 #'   response draws and `posterior_predict()` returns replicated observations,
 #'   both as (draws times chains) x observations matrices in chain order.
+#'   For binomial fits, expected draws are event probabilities and predictive
+#'   draws are 0 or 1; for Poisson fits, expected draws are counts per row
+#'   (with exposure if offset is log-exposure) and predictive draws are counts.
 #' @examples
 #' f <- protect_lasso(x = matrix(1:20, ncol = 1), y = 1:20,
 #'                    draws = 30, warmup = 30, chains = 2)
 #' stats::predict(f, matrix(c(21,22), ncol = 1), interval = "prediction")
 #' @export
-posterior_epred <- function(object, newdata = NULL) {
+posterior_epred <- function(object, newdata = NULL, offset = NULL) {
+  .glm_epred(.linear_predictor(object, newdata, offset), .fit_family(object))
+}
+.linear_predictor <- function(object, newdata = NULL, offset = NULL) {
   if (!inherits(object, "protect_fit")) stop("object must be a protect_fit", call. = FALSE)
-  X <- .new_matrix(object, newdata)
+  X <- .new_matrix(object, newdata, offset)
+  off <- attr(X, "offset")
   raw <- sweep(sweep(X, 2, object$design$scale, "*"), 2, object$design$center, "+")
   if (object$design$intercept) raw <- cbind(1, raw)
-  .flat_beta(object) %*% t(raw)
+  eta <- .flat_beta(object) %*% t(raw)
+  if (!is.null(off)) eta <- sweep(eta, 2, off, "+")
+  if (any(!is.finite(eta))) stop("Non-finite linear predictor; check newdata and offsets", call. = FALSE)
+  eta
 }
 #' @rdname posterior_epred
 #' @export
-posterior_predict <- function(object, newdata = NULL, seed = 123) {
-  mu <- posterior_epred(object, newdata)
-  .with_seed(seed, mu + matrix(stats::rnorm(length(mu)), nrow(mu)) * as.vector(object$sigma))
+posterior_predict <- function(object, newdata = NULL, seed = 123,
+                              offset = NULL, weights = NULL) {
+  mu <- posterior_epred(object, newdata, offset)
+  family <- .fit_family(object)
+  w <- .predict_weights(object, newdata, weights)
+  if (family != "gaussian") return(.with_seed(seed, .glm_ppred(mu, family)))
+  .with_seed(seed, {
+    e <- matrix(stats::rnorm(length(mu)), nrow(mu)) * as.vector(object$sigma)
+    mu + sweep(e, 2, sqrt(w), "/")
+  })
 }
 #' @rdname posterior_epred
 #' @export
 predict.protect_fit <- function(object, newdata = NULL,
                                 interval = c("none", "credible", "prediction"),
-                                level = 0.95, seed = 123, ...) {
+                                level = 0.95, seed = 123, offset = NULL,
+                                weights = NULL, ...) {
   interval <- match.arg(interval); .level(level)
-  mu <- posterior_epred(object, newdata)
+  mu <- posterior_epred(object, newdata, offset)
   point <- colMeans(mu)
   if (interval == "none") return(point)
-  samples <- if (interval == "prediction") posterior_predict(object, newdata, seed) else mu
-  q <- apply(samples, 2, stats::quantile, probs = c((1-level)/2, 1-(1-level)/2), names = FALSE)
+  samples <- if (interval == "prediction")
+    posterior_predict(object, newdata, seed, offset, weights) else mu
+  q <- apply(samples, 2, stats::quantile, probs = c((1-level)/2, 1-(1-level)/2), names = FALSE,
+             type = if (interval == "prediction" && .fit_family(object) != "gaussian") 1L else 7L)
   cbind(fit = point, lower = q[1, ], upper = q[2, ])
 }
 #' @rdname posterior_epred
 #' @export
-fitted.protect_fit <- function(object, ...) stats::predict(object)
+fitted.protect_fit <- function(object, ...)
+  stats::napredict(object$design$na_action, stats::predict(object))
 #' @rdname posterior_epred
 #' @export
-residuals.protect_fit <- function(object, ...) object$design$y + object$design$y_center - stats::predict(object)
+residuals.protect_fit <- function(object, ...)
+  stats::naresid(object$design$na_action, .fit_response(object) - stats::predict(object))
 
-#' Pointwise Gaussian Log Likelihood
-#' @param object A `protect_fit`.
-#' @param newdata Optional new predictors. Supply `y` when using newdata.
+.fit_response <- function(object) {
+  if (!is.null(object$design$response)) object$design$response
+  else object$design$y + object$design$y_center
+}
+
+#' Pointwise Log Likelihood
+#' @param object A fitted protect_fit.
+#' @param newdata Optional new predictors. Supply y when using newdata.
 #' @param y Optional observed responses, one per prediction row.
-#' @return A draws-by-observations matrix suitable for downstream LOO tools.
+#' @param offset Explicit prediction offsets; see [posterior_epred()].
+#' @param weights Optional observation weights; see [posterior_predict()].
+#'   Stored weights are used for the training design by default.
+#' @return A draws-by-observations matrix. For discrete models, each frequency
+#'   weight multiplies the log likelihood of the corresponding observation.
+#'   A weighted row is one group in this output, not separate LOO units.
 #' @export
-log_lik <- function(object, newdata = NULL, y = NULL) {
+log_lik <- function(object, newdata = NULL, y = NULL, offset = NULL, weights = NULL) {
   if (is.null(y)) {
     if (!is.null(newdata)) stop("Supply y for newdata", call. = FALSE)
-    y <- object$design$y + object$design$y_center
+    y <- .fit_response(object)
   }
-  mu <- posterior_epred(object, newdata)
-  if (!is.numeric(y) || !is.null(dim(y)) || length(y) != ncol(mu) || any(!is.finite(y)))
+  eta <- .linear_predictor(object, newdata, offset)
+  if (!is.numeric(y) || !is.null(dim(y)) || length(y) != ncol(eta) || any(!is.finite(y)))
     stop("y must be finite with one value per observation", call. = FALSE)
-  matrix(stats::dnorm(rep(y, each = nrow(mu)), as.vector(mu),
-                     rep(as.vector(object$sigma), ncol(mu)), log = TRUE), nrow(mu))
+  w <- .predict_weights(object, newdata, weights)
+  family <- .fit_family(object)
+  obs <- rep(y, each = nrow(eta))
+  if (family != "gaussian") {
+    .validate_glm_y(y, family)
+    return(matrix(.glm_log_lik(as.vector(eta), obs, family) *
+                  rep(w, each = nrow(eta)), nrow(eta)))
+  }
+  sd <- as.vector(outer(as.vector(object$sigma), 1/sqrt(w)))
+  matrix(stats::dnorm(obs, as.vector(eta), sd, log = TRUE), nrow(eta))
 }
 
 #' Plot Coefficient Intervals or Trace Draws

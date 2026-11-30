@@ -8,9 +8,15 @@
 \alias{residuals.protect_fit}
 \title{Predict on the Original Response Scale}
 \usage{
-posterior_epred(object, newdata = NULL)
+posterior_epred(object, newdata = NULL, offset = NULL)
 
-posterior_predict(object, newdata = NULL, seed = 123)
+posterior_predict(
+  object,
+  newdata = NULL,
+  seed = 123,
+  offset = NULL,
+  weights = NULL
+)
 
 \method{predict}{protect_fit}(
   object,
@@ -18,6 +24,8 @@ posterior_predict(object, newdata = NULL, seed = 123)
   interval = c("none", "credible", "prediction"),
   level = 0.95,
   seed = 123,
+  offset = NULL,
+  weights = NULL,
   ...
 )
 
@@ -33,7 +41,18 @@ NULL uses the training predictors. Responses are never required.
 Named matrix columns are reordered to the training schema; unnamed
 matrices must have the original column order.}
 
+\item{offset}{Explicit link-scale offsets for newdata if required by the fit.
+Formula offsets are obtained from newdata. With no newdata, the stored
+training offsets are always used. For training data, fitted values and
+residuals are padded with NA for na.exclude; posterior matrices and
+predict() contain only retained training rows.}
+
 \item{seed}{Seed for posterior predictive noise, preserving the caller RNG.}
+
+\item{weights}{Optional observation weights. Gaussian posterior predictive
+variance is sigma^2 / weights. Default weights are the fitted weights for
+training predictions and one for new observations. For discrete models,
+frequency weights do not change the distribution of a single new draw.}
 
 \item{interval}{One of \code{"none"}, \code{"credible"} (uncertainty in the conditional
 mean) or \code{"prediction"} (also includes observation noise).}
@@ -47,6 +66,9 @@ mean) or \code{"prediction"} (also includes observation noise).}
 matrix with \code{fit}, \code{lower} and \code{upper}. \code{posterior_epred()} returns expected
 response draws and \code{posterior_predict()} returns replicated observations,
 both as (draws times chains) x observations matrices in chain order.
+For binomial fits, expected draws are event probabilities and predictive
+draws are 0 or 1; for Poisson fits, expected draws are counts per row
+(with exposure if offset is log-exposure) and predictive draws are counts.
 }
 \description{
 Predict on the Original Response Scale

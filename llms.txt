@@ -1,7 +1,8 @@
 # protectBayes
 
 > R package for Gaussian Bayesian partially protected Lasso (BPL) and elastic
-> net (BPEN), by Selim Yaman, Yasir Atalan and Jeff Gill. Version 0.1.0.
+> net (BPEN), with Bernoulli-logistic and Poisson-log extensions in the
+> development version, by Selim Yaman, Yasir Atalan and Jeff Gill.
 
 Base URL: https://github.com/selimyaman/protectBayes/blob/main/
 
@@ -23,8 +24,10 @@ is a rate: larger means stronger shrinkage. BPL protection retains fixed local
 shrinkage. BPEN protected slopes have a weak normal prior. Protect by exact
 column/term names. Inspect diagnostics() and summary() before inference.
 Do not describe continuous coefficients as exact variable-selection indicators.
-Only Gaussian outcomes are supported. Missing values and unsupported inputs
-error. No causal guarantees or universal predictive advantages are claimed.
+Gaussian is the default. For discrete data, set family to binomial (0/1)
+or poisson (counts). Supports fixed offsets, Gaussian precision weights,
+integer discrete frequency weights and opt-in complete-case fitting. No
+causal guarantees or universal predictive advantages are claimed.
 
 ## Scholarly citation
 
