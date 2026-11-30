@@ -6,7 +6,7 @@ Three events over two days and three over eight days imply different rates. Here
 
 ```r
 if (!requireNamespace("remotes", quietly = TRUE)) install.packages("remotes")
-remotes::install_github("selimyaman/protectBayes@3ecd2a313e3c0e908142d56a31ad1a1398d98169")
+remotes::install_github("selimyaman/protectBayes@3ecd2a313e3c0e908142d56a31ad1a1398d98169", auth_token = NULL)
 ```
 
 ## Fit and check

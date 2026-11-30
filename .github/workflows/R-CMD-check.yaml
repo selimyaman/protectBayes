@@ -46,6 +46,6 @@ jobs:
         with:
           extra-packages: any::remotes
       - name: Install the public revision used in the articles
-        run: Rscript -e 'remotes::install_github("selimyaman/protectBayes@3ecd2a313e3c0e908142d56a31ad1a1398d98169", upgrade="never")'
+        run: Rscript -e 'remotes::install_github("selimyaman/protectBayes@3ecd2a313e3c0e908142d56a31ad1a1398d98169", auth_token = NULL, upgrade="never")'
       - run: python3 tools/check_guides.py r
       - run: Rscript examples/anes_vote.R

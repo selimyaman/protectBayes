@@ -28,7 +28,7 @@ The repository includes the data and script. From a terminal:
 ```sh
 git clone https://github.com/selimyaman/protectBayes.git
 cd protectBayes
-Rscript -e 'if (!requireNamespace("remotes", quietly=TRUE)) install.packages("remotes", repos="https://cloud.r-project.org"); remotes::install_github("selimyaman/protectBayes@3ecd2a313e3c0e908142d56a31ad1a1398d98169")'
+Rscript -e 'if (!requireNamespace("remotes", quietly=TRUE)) install.packages("remotes", repos="https://cloud.r-project.org"); remotes::install_github("selimyaman/protectBayes@3ecd2a313e3c0e908142d56a31ad1a1398d98169", auth_token = NULL)'
 Rscript examples/anes_vote.R
 ```
 
