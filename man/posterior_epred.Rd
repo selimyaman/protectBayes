@@ -43,7 +43,9 @@ matrices must have the original column order.}
 
 \item{offset}{Explicit link-scale offsets for newdata if required by the fit.
 Formula offsets are obtained from newdata. With no newdata, the stored
-training offsets are used unless explicit offsets are supplied.}
+training offsets are always used. For training data, fitted values and
+residuals are padded with NA for na.exclude; posterior matrices and
+predict() contain only retained training rows.}
 
 \item{seed}{Seed for posterior predictive noise, preserving the caller RNG.}
 

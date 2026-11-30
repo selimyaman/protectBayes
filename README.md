@@ -16,7 +16,7 @@ distributed under the new package name `protectBayes`. It expands protectR with
 Bayesian partially protected Lasso **and elastic net**, updated mathematical
 implementation, richer documentation, reproducible workflows and extensive tests.
 This second-generation package starts its own release series at version 0.1.0.
-The development version also supports Bernoulli-logistic and Poisson-log models.
+The development version (0.1.0.9000) also supports Bernoulli-logistic and Poisson-log models.
 These are extensions to the Gaussian methods in the original papers.
 
 ## Install
@@ -108,11 +108,11 @@ still constrain very large problems.
 
 ```r
 # Binary y (0 or 1): expected predictions are event probabilities.
-# protect_lasso(y ~ theory + exploratory, binary_data, family = "binomial")
+protect_lasso(y ~ theory + exploratory, binary_data, family = "binomial")
 
 # Counts with known exposure: predictions are expected counts at that exposure.
-# protect_elastic_net(events ~ theory + offset(log(exposure)), count_data,
-#                     family = "poisson", na.action = na.omit)
+protect_elastic_net(events ~ theory + offset(log(exposure)), count_data,
+                    family = "poisson", na.action = na.omit)
 ```
 
 * Use formula `offset()` or an explicit `offset` vector (the two add).
@@ -125,7 +125,8 @@ still constrain very large problems.
 * For prediction with explicit offsets, supply them for new rows too. Use
   formula offsets for automatic evaluation in `newdata`. Prediction requires
   complete predictors; new Gaussian precision weights default to one.
-* `cv_protect()` remains Gaussian with MSE, optionally weighted. Non-Gaussian
+* `cv_protect()` uses MSE for Gaussian fits and held-out posterior predictive
+  log scores for discrete fits. Both may be weighted. Non-Gaussian
   models have no residual scale parameter and use proper intercept priors.
   Inspect R-hat, effective sample sizes and posterior predictive checks.
 

@@ -102,7 +102,9 @@ For binomial and Poisson they must be positive integers and represent
 replicated rows. Survey weights are not supported.}
 
 \item{na.action}{Missing-data action. Defaults to stats::na.fail; use
-stats::na.omit to fit complete cases. There is no imputation.}
+stats::na.omit or stats::na.exclude to fit complete cases. There is no
+imputation. With na.exclude, fitted values and residuals are padded
+with NA at omitted training positions.}
 
 \item{family}{One of "gaussian" (default, identity link), "binomial"
 (logit; one Bernoulli trial per row), or "poisson" (log link).
@@ -119,7 +121,8 @@ Laplace scale lambda1. Larger values imply stronger shrinkage.}
 \code{-ridge * beta^2 / 2} on unprotected coefficients.}
 
 \item{protected_sd}{Positive BPEN normal prior standard deviation on
-protected coefficients, independent of residual variance. Default 100.}
+protected coefficients, independent of residual variance. Defaults to
+100 for Gaussian and 2.5 for discrete likelihoods.}
 }
 \value{
 A \code{protect_fit} object with original-scale \code{beta} draws
@@ -152,8 +155,8 @@ updates and then draw it conditionally. The proper variance prior makes even
 constant-response data well-defined. In binomial and Poisson fits there is
 no fitted residual scale. BPL uses the same hierarchical variance mixtures
 with slope variance equal to the local variance, on the link scale. BPEN
-uses its same fixed-penalty prior on the link scale. Both use elliptical
-slice sampling for the coefficients, Gibbs draws for latent scales or rates,
+uses its same fixed-penalty prior on the link scale. Both use coordinate-wise
+stepping-out slice sampling for the coefficients, Gibbs draws for latent scales or rates,
 and a proper normal intercept prior. The discrete model extensions are not
 the Gaussian samplers from the cited papers. Inspect convergence diagnostics
 and prior sensitivity before inference.

@@ -67,7 +67,11 @@ test_that("complete cases are recorded in both input paths and infinity still er
   expect_equal(f$beta, h$beta)
   expect_equal(g$beta, h$beta)
   expect_equal(as.integer(g$design$na_action), c(3,5,7,10))
-  expect_equal(f$design$response, d$y[keep])
+  expect_equal(which(is.na(fitted(g))), c(3,5,7,10))
+  expect_equal(which(is.na(residuals(g))), c(3,5,7,10))
+  expect_equal(unname((fitted(g) + residuals(g))[keep]), d$y[keep])
+  expect_length(fitted(f), length(keep))
+  expect_equal(unname(f$design$response), d$y[keep])
   expect_error(protect_lasso(y ~ a+b, d), "missing")
   expect_error(protect_lasso(y ~ a+b, d[keep,], weights = rep(0, length(keep))), "strictly positive")
   d$a[4] <- Inf

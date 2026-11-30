@@ -86,7 +86,9 @@ print.protect_fit <- function(x, ...) {
 #' @param seed Seed for posterior predictive noise, preserving the caller RNG.
 #' @param offset Explicit link-scale offsets for newdata if required by the fit.
 #'   Formula offsets are obtained from newdata. With no newdata, the stored
-#'   training offsets are used unless explicit offsets are supplied.
+#'   training offsets are always used. For training data, fitted values and
+#'   residuals are padded with NA for na.exclude; posterior matrices and
+#'   predict() contain only retained training rows.
 #' @param weights Optional observation weights. Gaussian posterior predictive
 #'   variance is sigma^2 / weights. Default weights are the fitted weights for
 #'   training predictions and one for new observations. For discrete models,
@@ -149,10 +151,12 @@ predict.protect_fit <- function(object, newdata = NULL,
 }
 #' @rdname posterior_epred
 #' @export
-fitted.protect_fit <- function(object, ...) stats::predict(object)
+fitted.protect_fit <- function(object, ...)
+  stats::napredict(object$design$na_action, stats::predict(object))
 #' @rdname posterior_epred
 #' @export
-residuals.protect_fit <- function(object, ...) .fit_response(object) - stats::predict(object)
+residuals.protect_fit <- function(object, ...)
+  stats::naresid(object$design$na_action, .fit_response(object) - stats::predict(object))
 
 .fit_response <- function(object) {
   if (!is.null(object$design$response)) object$design$response

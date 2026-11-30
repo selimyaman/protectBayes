@@ -61,14 +61,14 @@ test_that("Poisson BPEN with log exposure matches independent quadrature", {
   eta <- sweep(outer(as.vector(fit$beta[, , "x"]), x) +
                  as.vector(fit$beta[, , "(Intercept)"]), 2, off, "+")
   mu <- posterior_epred(fit)
-  expect_equal(mu, exp(eta))
+  expect_equal(unname(mu), exp(eta))
   pred <- posterior_predict(fit)
   expect_true(all(pred >= 0 & pred == floor(pred)))
   expect_equal(posterior_epred(fit, data.frame(x = 0, off = log(3))) / 3,
                posterior_epred(fit, data.frame(x = 0, off = 0)))
   expected_ll <- matrix(stats::dpois(rep(y, each = nrow(mu)), mu, log = TRUE), nrow(mu))
   expect_equal(log_lik(fit), sweep(expected_ll, 2, w, "*"))
-  expect_equal(fitted(fit) + residuals(fit), y)
+  expect_equal(unname(fitted(fit) + residuals(fit)), y)
 })
 
 test_that("discrete validation and finite separated fixtures", {

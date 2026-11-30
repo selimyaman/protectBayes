@@ -3,6 +3,16 @@
 Observed on 30 November 2026. R 4.4.1 on Apple Silicon, macOS. Full environment
 and BLAS details are in `validation/simulation-log.txt`.
 
+## Development likelihood and input tests
+
+The development test suite compares tiny Bernoulli-Lasso and Poisson-elastic-net
+posterior means and SDs against direct two-dimensional grid integration.
+Gaussian precision weighting is checked against explicit whitening and the
+analytic conditional intercept distribution. Tests also check offset additivity,
+frequency-weighted log likelihoods, outcome-scale posterior prediction,
+complete-case row alignment, and held-out precision-weighted CV scoring.
+These fixtures do not establish performance on large or highly informative models.
+
 ## Automated checks
 
 * 19 test groups, **90 passing assertions**, zero failures/skips/warnings in the

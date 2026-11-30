@@ -120,6 +120,40 @@ all-protected case it is Gaussian regression with proper weak normal slope
 priors. The proper priors also permit collinear designs, though weak
 identification still requires careful posterior interpretation.
 
+## Discrete likelihood extensions
+
+For each retained row set `eta_i = alpha_c + X_i*b + o_i`, with X the
+**unwhitened** standardized predictors in this section. A row follows either
+Bernoulli with probability `logit^-1(eta_i)`, or Poisson with mean `exp(eta_i)`.
+An offset is fixed on the link scale. A positive integer frequency w raises
+that row's likelihood contribution to power w, equivalent to exact row
+replication conditional on the same training scaling. The package does not
+weight the discrete scaling by frequency. Grouped frequency log likelihoods
+are not individual-replicate LOO contributions.
+
+There is no residual variance. If included, the intercept has an independent
+normal prior with mean zero and SD `intercept_sd` at the training predictor
+centres; reported coefficients use the original, unscaled predictors and the
+intercept is transformed back accordingly. BPL uses `b_j | v_j ~ N(0,v_j)`
+with the same fixed protected and learned unprotected mixing distributions.
+BPEN uses the same fixed normal-Laplace prior on unprotected slopes (and a
+proper normal prior for protected slopes), with L1 latent scales and the
+ridge precision added to the unprotected Gaussian conditional. The BPEN
+protected SD defaults to 2.5 for discrete outcomes; consider what a plausible
+coefficient looks like on the scale of log-odds or log-counts.
+
+Conditional on the local scales, sweep the coefficients with univariate
+[slice sampling](https://doi.org/10.1214/aos/1056562461) (Neal, 2003). Each
+coordinate targets its log likelihood minus the conditional normal log-prior
+penalty. A training-information scale plus conditional prior precision
+sets the bracket width independently of the coordinate being updated.
+The finite stepping-out budget is randomly split between the two ends,
+then the bracket shrinks around the slice. Update latent scales
+and the global rate with the corresponding Gibbs conditionals above, with
+s fixed at 1 where it appears. This extension is not a claim that the
+original papers validated these samplers. Very informative likelihoods,
+large designs, or overly broad priors can mix slowly; inspect chain diagnostics.
+
 ## Computation
 
 For p<=n, Cholesky factorization Q=U'U yields the mean via triangular solves
@@ -153,6 +187,8 @@ traces and posterior predictive behavior. None alone proves convergence.
 adds Gaussian residual noise using each draw's sigma and the observation
 precision, or samples from the chosen discrete family. `log_lik()` returns
 observation-level log likelihoods. CV uses Gaussian original-response-unit
-MSE (relative-precision weighted when weights are supplied) and training-fold
-preprocessing. Its selected score is optimistic after tuning; assess final
+MSE (relative-precision weighted when weights are supplied). For discrete
+models it uses negative log posterior predictive density, with each held-out
+density averaged across draws before frequency-weighting the scores. Both
+use training-fold preprocessing. Its selected score is optimistic after tuning; assess final
 performance on untouched data or through nested CV.

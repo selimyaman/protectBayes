@@ -32,26 +32,28 @@ for grouped splits. This routine does not implement rolling time splits.}
 
 \item{seed}{Reproducibility seed; the caller's RNG state is preserved.}
 
-\item{offset}{Optional additive offset vector, one per input row. Formula
-offset terms are also included.}
-
-\item{weights}{Optional positive Gaussian precision weights for fitting and
-relative weighting of held-out errors. These are not survey weights.}
-
-\item{na.action}{\code{na.fail} (default), \code{na.omit}, or \code{na.exclude}.
-Omitted rows get NA predictions and do not enter held-out scores.}
-
 \item{...}{Arguments passed to \code{protect_elastic_net()}, including protected,
 draws, warmup, chains and prior settings. Do not supply its penalties or seed.}
+
+\item{offset}{Optional additive offset vector (one value per input row).
+Formula \code{offset()} terms are also included.}
+
+\item{weights}{Optional positive Gaussian precision or positive integer
+discrete frequency weights. Used in fitting and relative weighting of
+held-out scores, not survey weights.}
+
+\item{na.action}{\code{na.fail} (default), \code{na.omit} or \code{na.exclude}. In
+complete-case mode omitted rows receive NA predictions and are not scored.}
 }
 \value{
 A list with \code{scores}, per-fold \code{fold_scores}, \code{fold_id}, \code{best},
 out-of-fold predictions for the selected grid row, and the refitted \code{fit}.
-Selection MSE is optimistic for the selected candidate; use nested CV or an
+The selected score is optimistic; use nested CV or an
 untouched test set. Diagnostic failures in folds are reported by a warning.
 }
 \description{
 Fits preprocessing independently within every training fold. Selects fixed
-penalties by held-out MSE and refits the selected model on all supplied data.
+penalties by held-out MSE (Gaussian) or negative log posterior predictive
+density (Bernoulli-logistic and Poisson-log), and refits on all supplied data.
 An external test set is still needed for an unbiased performance estimate.
 }

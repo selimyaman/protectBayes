@@ -46,6 +46,10 @@
     if (!inherits(formula, "formula") || length(formula) != 3L)
       stop("formula must be a two-sided formula", call. = FALSE)
     if (!is.null(x) || !is.null(y)) stop("Supply formula/data or x/y, not both", call. = FALSE)
+    if (is.data.frame(data)) {
+      if (!is.null(offset)) offset <- .obs_vector(offset, nrow(data), "offset", 0)
+      if (!is.null(weights)) weights <- .obs_vector(weights, nrow(data), "weights", 1)
+    }
     mf <- .frame(formula, data, offset, weights, getExportedValue("stats", na_mode))
     terms <- attr(mf, "terms")
     omitted <- attr(mf, "na.action")

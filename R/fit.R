@@ -33,7 +33,8 @@
 #' @param ridge Nonnegative BPEN L2 precision. Its log-prior is
 #'   `-ridge * beta^2 / 2` on unprotected coefficients.
 #' @param protected_sd Positive BPEN normal prior standard deviation on
-#'   protected coefficients, independent of residual variance. Default 100.
+#'   protected coefficients, independent of residual variance. Defaults to
+#'   100 for Gaussian and 2.5 for discrete likelihoods.
 #'
 #' @param offset Known additive offset on the linear-predictor scale, one
 #'   value per input row. Formula fits may also use offset(); the two
@@ -43,7 +44,9 @@
 #'   For binomial and Poisson they must be positive integers and represent
 #'   replicated rows. Survey weights are not supported.
 #' @param na.action Missing-data action. Defaults to stats::na.fail; use
-#'   stats::na.omit to fit complete cases. There is no imputation.
+#'   stats::na.omit or stats::na.exclude to fit complete cases. There is no
+#'   imputation. With na.exclude, fitted values and residuals are padded
+#'   with NA at omitted training positions.
 #' @param family One of "gaussian" (default, identity link), "binomial"
 #'   (logit; one Bernoulli trial per row), or "poisson" (log link).
 #'   An R family object with one of these exact family/link pairs is accepted.
@@ -72,8 +75,8 @@
 #' constant-response data well-defined. In binomial and Poisson fits there is
 #' no fitted residual scale. BPL uses the same hierarchical variance mixtures
 #' with slope variance equal to the local variance, on the link scale. BPEN
-#' uses its same fixed-penalty prior on the link scale. Both use elliptical
-#' slice sampling for the coefficients, Gibbs draws for latent scales or rates,
+#' uses its same fixed-penalty prior on the link scale. Both use coordinate-wise
+#' stepping-out slice sampling for the coefficients, Gibbs draws for latent scales or rates,
 #' and a proper normal intercept prior. The discrete model extensions are not
 #' the Gaussian samplers from the cited papers. Inspect convergence diagnostics
 #' and prior sensitivity before inference.
@@ -118,6 +121,7 @@ protect_elastic_net <- function(formula = NULL, data = NULL, x = NULL, y = NULL,
                                 lasso = 1, ridge = 1, protected_sd = 100,
                                 offset = NULL, weights = NULL, na.action = stats::na.fail,
                                 family = "gaussian", intercept_sd = 5) {
+  if (missing(protected_sd) && .family_name(family) != "gaussian") protected_sd <- 2.5
   .fit(formula, data, x, y, protected, draws, warmup, chains, thin, seed,
        standardize, intercept, variance_prior, "elastic_net", c(1, 0.1),
        1, lasso, ridge, protected_sd, match.call(), offset, weights, na.action,
