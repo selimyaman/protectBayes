@@ -6,6 +6,7 @@ and carry posterior uncertainty through prediction.
 
 [![R checks](https://github.com/selimyaman/protectBayes/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/selimyaman/protectBayes/actions/workflows/R-CMD-check.yaml)
 [Documentation](https://selimyaman.github.io/protectBayes/) ·
+[Plot gallery](https://selimyaman.github.io/protectBayes/docs/visualizations.html) ·
 [Mathematical specification](https://selimyaman.github.io/protectBayes/docs/mathematics.html) ·
 [Migration](https://selimyaman.github.io/protectBayes/docs/migration.html) ·
 [Python implementation](https://github.com/selimyaman/protectbayes-python)
@@ -59,6 +60,23 @@ replicated observations, and `log_lik()` for pointwise predictive densities.
 A fitted object retains predictor names, contrasts, training means/scales,
 chain seeds and sampler settings. `saveRDS()` preserves the complete analysis
 object. R/Python draws agree in distribution, not bit for bit.
+
+## Visualize model results
+
+**Which coefficients did you protect?** A posterior interval plot separates
+protected predictors from exploratory predictors in a partially protected Lasso.
+
+![Posterior intervals for protected and exploratory slopes from simulated daily energy data](https://selimyaman.github.io/protectBayes/docs/figures/coefficients.png)
+
+**How uncertain is a new observation?** In a partially protected elastic net
+fit, the credible band describes the expected response and the predictive
+band describes individual outcomes. The points are simulated held-out data.
+
+![Elastic net temperature predictions with credible and predictive bands and held-out points](https://selimyaman.github.io/protectBayes/docs/figures/predictions.png)
+
+The [plot gallery](https://selimyaman.github.io/protectBayes/docs/visualizations.html)
+has full-size figures, sampler diagnostics, and the script to recreate the
+examples. These are fitted results from simulated data, not a real-data benchmark.
 
 ## What protection means
 

@@ -11,6 +11,7 @@ Base URL: https://github.com/selimyaman/protectBayes/blob/main/
 - [README](README.md): installation, executable examples, scope and citations.
 - [Mathematics](docs/mathematics.md): exact priors, Gibbs conditionals and limits.
 - [Migration](docs/migration.md): differences from the original protectR.
+- [Visualizations](docs/visualizations.md): reproducible coefficient, prediction and diagnostic plots.
 - [Validation](docs/validation.md): observed tests, benchmarks and limitations.
 - [Release status](docs/release-status.md): GitHub, CRAN and Python availability.
 - [Citation metadata](CITATION.cff): both methodological articles.
