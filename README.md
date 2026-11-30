@@ -25,7 +25,7 @@ Until a CRAN release is confirmed, install from GitHub:
 
 ```r
 install.packages("remotes")
-remotes::install_github("selimyaman/protectBayes", auth_token = NULL)
+remotes::install_url("https://github.com/selimyaman/protectBayes/archive/refs/heads/main.tar.gz")
 ```
 
 CRAN submission and acceptance are distinct from GitHub availability. See

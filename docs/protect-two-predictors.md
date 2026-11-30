@@ -6,7 +6,7 @@ Suppose baseline response and age are specified in your analysis plan, and two a
 
 ```r
 if (!requireNamespace("remotes", quietly = TRUE)) install.packages("remotes")
-remotes::install_github("selimyaman/protectBayes@3ecd2a313e3c0e908142d56a31ad1a1398d98169", auth_token = NULL)
+remotes::install_url("https://github.com/selimyaman/protectBayes/archive/3ecd2a313e3c0e908142d56a31ad1a1398d98169.tar.gz")
 ```
 
 ## Fit and check
