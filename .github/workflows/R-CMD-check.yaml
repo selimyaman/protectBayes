@@ -35,3 +35,17 @@ jobs:
         with:
           args: 'c("--no-manual", "--as-cran")'
           error-on: '"warning"'
+  published-examples:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          extra-packages: any::remotes
+      - name: Install the public revision used in the articles
+        run: Rscript -e 'remotes::install_github("selimyaman/protectBayes@3ecd2a313e3c0e908142d56a31ad1a1398d98169", upgrade="never")'
+      - run: python3 tools/check_guides.py r
+      - run: Rscript examples/anes_vote.R

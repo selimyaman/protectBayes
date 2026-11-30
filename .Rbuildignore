@@ -14,3 +14,5 @@
 ^.*\.tar\.gz$
 ^tools$
 ^_site$
+^examples$
+^context7\.json$

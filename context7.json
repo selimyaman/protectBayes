@@ -1,0 +1,11 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "protectBayes for R",
+  "description": "Bayesian partially protected Lasso and elastic net for R. Give prespecified predictors separate priors and fit Gaussian, binary or count outcomes.",
+  "folders": [
+    "docs"
+  ],
+  "excludeFolders": [
+    "docs/figures"
+  ]
+}

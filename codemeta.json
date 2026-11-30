@@ -3,7 +3,7 @@
   "@type": "SoftwareSourceCode",
   "name": "protectBayes",
   "version": "0.1.0.9000",
-  "description": "Gaussian Bayesian partially protected Lasso and elastic net regression with posterior prediction and diagnostics.",
+  "description": "Bayesian partially protected Lasso and elastic net for Gaussian, binary and count outcomes with posterior prediction and diagnostics.",
   "license": "https://spdx.org/licenses/MIT",
   "codeRepository": "https://github.com/selimyaman/protectBayes",
   "url": "https://selimyaman.github.io/protectBayes/",

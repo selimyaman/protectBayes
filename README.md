@@ -1,8 +1,7 @@
 # protectBayes
 
 **Bayesian partially protected Lasso and elastic net regression for R.**
-Designate theoretically important predictors, shrink exploratory predictors,
-and carry posterior uncertainty through prediction.
+Choose a separate prior for predictors specified in advance and estimate the remaining slopes under a common shrinkage prior.
 
 [![R checks](https://github.com/selimyaman/protectBayes/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/selimyaman/protectBayes/actions/workflows/R-CMD-check.yaml)
 [Documentation](https://selimyaman.github.io/protectBayes/) ·
@@ -31,6 +30,14 @@ remotes::install_github("selimyaman/protectBayes")
 
 CRAN submission and acceptance are distinct from GitHub availability. See
 [release status](https://selimyaman.github.io/protectBayes/docs/release-status.html) for the current verified state.
+
+## What changes when you protect party identification?
+
+In the 1996 American National Election Studies, respondents reported which candidate they expected to vote for. We fitted the same six-predictor model twice, giving party identification and ideology their own priors in the second fit. The party-identification slope moved from 1.02 to 1.05 log odds per scale point. Predictions for the 188 held-out respondents barely changed.
+
+![Posterior means and 95% intervals for party identification and ideology under the two priors](https://selimyaman.github.io/protectBayes/docs/figures/anes-vote.png)
+
+[Read the election example and run it in R](https://selimyaman.github.io/protectBayes/docs/anes-vote.html) · [Give two predictors a separate prior](https://selimyaman.github.io/protectBayes/docs/protect-two-predictors.html) · [Predict counts with unequal exposure](https://selimyaman.github.io/protectBayes/docs/poisson-exposure.html)
 
 ## Fit and predict
 

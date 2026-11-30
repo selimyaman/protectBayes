@@ -9,7 +9,7 @@ Verified on 30 November 2026, version 0.1.0.
 | Documentation | Published at [GitHub Pages](https://selimyaman.github.io/protectBayes/) |
 | CRAN | Submitted and confirmed; automated Windows/Debian pretests completed; manual review pending |
 | Python | Published at [selimyaman/protectbayes-python](https://github.com/selimyaman/protectbayes-python); 29 tests and cross-platform CI passed |
-| PyPI | Distribution files ready; publication awaits account authentication and publishing authorization |
+| PyPI | [Python distributions on PyPI](https://pypi.org/project/protectbayes/#history); first published as 0.1.0.dev1 |
 
 The CRAN form confirmed: "The package has been uploaded successfully to CRAN
 submission team." This is submission confirmation, not acceptance or a CRAN

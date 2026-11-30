@@ -6,6 +6,14 @@
 
 Base URL: https://github.com/selimyaman/protectBayes/blob/main/
 
+The count and binary examples use the GitHub development version. Each recipe pins the tested revision.
+
+## Worked examples
+
+- [Give two predictors a separate prior](docs/protect-two-predictors.md)
+- [Predict counts with unequal exposures](docs/poisson-exposure.md)
+- [Compare priors on held-out ANES respondents](docs/anes-vote.md)
+
 ## Start here
 
 - [README](README.md): installation, executable examples, scope and citations.
