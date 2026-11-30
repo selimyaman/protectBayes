@@ -58,3 +58,6 @@ write_figure("predictions", function() plot(elastic, type = "prediction",
   width = 10, height = 5.7, png = TRUE)
 write_figure("diagnostics", function() plot(elastic, type = "diagnostics",
   main = "Chain diagnostics | elastic net"), width = 10, height = 6.2)
+write_figure("trace", function() plot(elastic, type = "trace",
+  parameter = "temp_curve", main = "Retained draws for the temperature curve | elastic net"),
+  width = 10, height = 4.8)

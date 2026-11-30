@@ -38,6 +38,10 @@ These figures come from fitted protectBayes models, using a simulated daily ener
 <a href="figures/diagnostics.svg"><img src="figures/diagnostics.svg" alt="Sampler diagnostic visualization for a multi-chain elastic net fit."></a>
 <figcaption>Gaussian elastic net fit. Check convergence diagnostics before interpreting intervals, and use trace plots to investigate suspect parameters. No single plot proves convergence.</figcaption>
 </figure>
+<figure class="viz-secondary">
+<a href="figures/trace.svg"><img src="figures/trace.svg" alt="Trace plot of four chains for the squared temperature coefficient over retained posterior draws."></a>
+<figcaption>Trace of the protected squared temperature coefficient from the same elastic net fit. Look for chains that overlap and explore the same range rather than drifting or getting stuck.</figcaption>
+</figure>
 </div>
 
 ## Reproduce these figures
