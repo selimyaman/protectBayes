@@ -12,7 +12,9 @@
   MSE for Gaussian forecasts and negative log predictive density for
   discrete outcomes; omitted rows remain aligned in held-out predictions.
 
-# protectBayes 0.1.0
+# protectBayes 0.1.0 (2026-12-26)
+
+* First CRAN release, with Gaussian models.
 
 * Improved second version of protectR, distributed as protectBayes, with all
   three original authors.

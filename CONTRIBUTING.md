@@ -9,7 +9,8 @@ From the repository root:
 ```sh
 Rscript -e 'roxygen2::roxygenise(); testthat::test_local()'
 R CMD build .
-R CMD check --as-cran protectBayes_0.1.0.tar.gz
+version=$(Rscript -e 'cat(read.dcf("DESCRIPTION")[1, "Version"])')
+R CMD check --as-cran "protectBayes_${version}.tar.gz"
 ```
 
 Changes to a sampler need independent target-distribution checks, not snapshots

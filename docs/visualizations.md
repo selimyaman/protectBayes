@@ -46,6 +46,8 @@ These figures come from fitted protectBayes models, using a simulated daily ener
 
 ## Reproduce these figures
 
+CRAN 0.1.0 supports coefficient intervals and trace plots. To reproduce the full gallery, including prediction and diagnostic plots, use the GitHub development version.
+
 From the root of the [GitHub repository](https://github.com/selimyaman/protectBayes),
 install the package from that same checkout, then run:
 

@@ -3,6 +3,8 @@ message: Please cite both accompanying articles when using BPL and BPEN.
 type: software
 title: 'protectBayes: Bayesian Partially Protected Lasso and Elastic Net'
 version: 0.1.0
+date-released: '2026-12-26'
+repository: https://CRAN.R-project.org/package=protectBayes
 license: MIT
 repository-code: https://github.com/selimyaman/protectBayes
 url: https://selimyaman.github.io/protectBayes/

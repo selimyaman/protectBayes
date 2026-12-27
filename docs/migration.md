@@ -6,6 +6,10 @@ developers and cites both papers. Updated prior specifications, sampling,
 protection by name and prediction handling mean that numerical results need
 not match the first version.
 
+For Gaussian models, run `install.packages("protectBayes")` to install [CRAN 0.1.0](https://CRAN.R-project.org/package=protectBayes).
+The [GitHub development version](https://selimyaman.github.io/protectBayes/#development-version) adds
+`na.action = na.omit`, offsets, weights, and the binary and count models described below.
+
 | Old protectR | protectBayes |
 |---|---|
 | `bayesian_lasso(df, outcome_var, protected_vars)` | `protect_lasso(y ~ ., data, protected=...)` |

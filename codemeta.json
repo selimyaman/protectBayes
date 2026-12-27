@@ -7,6 +7,7 @@
   "license": "https://spdx.org/licenses/MIT",
   "codeRepository": "https://github.com/selimyaman/protectBayes",
   "url": "https://selimyaman.github.io/protectBayes/",
+  "relatedLink": "https://CRAN.R-project.org/package=protectBayes",
   "programmingLanguage": "R",
   "runtimePlatform": "R >= 4.1.0",
   "keywords": [

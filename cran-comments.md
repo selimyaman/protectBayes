@@ -1,4 +1,7 @@
-## New submission
+## First CRAN release (0.1.0, 2026-12-26)
+
+CRAN published [protectBayes 0.1.0](https://CRAN.R-project.org/package=protectBayes) on 26 December 2026.
+The notes below document the original submission.
 
 protectBayes is a new, separately named successor to the authors' research
 prototype protectR (GitHub only). It implements Gaussian Bayesian partially
@@ -17,7 +20,7 @@ All three original developers are retained; Selim Yaman is the maintainer.
 * Local macOS / Apple Silicon, R 4.4.1, R CMD check --as-cran:
   0 errors, 0 warnings, 2 notes.
 
-The submitted source archive was built with current R release (4.6.2), then
+The initial source archive was built with current R release (4.6.2), then
 that exact archive was checked with current R-devel (4.7.0) using --as-cran:
 0 errors, 0 warnings, 1 note (New submission).
 Run: https://github.com/selimyaman/protectBayes/actions/runs/46319726544
@@ -36,11 +39,12 @@ occur during package runtime or tests.
 
 This is a new package and has no known downstream reverse dependencies.
 
-## Documentation correction prepared after initial pretest
+## Resubmission on 30 November 2026
 
 CRAN's initial Windows and Debian pretests reported no errors or warnings.
 The incoming-feasibility note flagged relative README links to documentation
 excluded from the source archive. These links now use public absolute HTTPS
 URLs. Atalan and Yaman are the surnames of the cited authors, not misspellings.
-This correction is prepared for the ongoing review; no duplicate submission
-has been made while the first submission awaits manual inspection.
+The resubmission replaced the relative links and removed a link to an excluded
+file. The R code and version stayed the same. The local R 4.4.1 check of the
+resubmission had zero errors, zero warnings and one clock-verification note.

@@ -1,38 +1,47 @@
 # Release status
 
-On 30 November 2026 the R development version is `0.1.0.9000`. The Gaussian-only `0.1.0` archive is under CRAN review.
+[protectBayes 0.1.0](https://CRAN.R-project.org/package=protectBayes) was published on CRAN on 26 December 2026.
+It fits Gaussian Bayesian partially protected Lasso and elastic net models in R 4.1 or later.
 
-| Channel | Status |
-|---|---|
-| R development version | [Public source](https://github.com/selimyaman/protectBayes). All 182 test assertions passed. [R checks on Linux, Windows and macOS, including a separate job for the published examples](https://github.com/selimyaman/protectBayes/actions/runs/46426129608). |
-| Documentation | [Worked examples and installation](https://selimyaman.github.io/protectBayes/) |
-| CRAN | Windows and Debian pretests completed. Manual review is pending. |
-| Python | [Development release 0.1.0.dev2 on PyPI](https://pypi.org/project/protectbayes/0.1.0.dev2/). The release passed 47 tests. |
-| R-universe | The [public registry](https://github.com/selimyaman/selimyaman.r-universe.dev) lists this package. Use the R development installation instructions above until a built package appears in the registry. |
+```r
+install.packages("protectBayes")
+```
 
-## Submitted CRAN archive
+## Which version should I use?
 
-The CRAN form confirmed: "The package has been uploaded successfully to CRAN
-submission team." This is submission confirmation, not acceptance or a CRAN
-release. Install from GitHub until CRAN availability is confirmed.
+| Feature | CRAN 0.1.0 | GitHub 0.1.0.9000 |
+|---|---|---|
+| Gaussian regression, posterior prediction and cross-validation | Yes | Yes |
+| Coefficient intervals, chain traces and numerical diagnostics | Yes | Yes |
+| Bernoulli-logistic and Poisson-log regression | No | Yes |
+| Offsets, observation weights and opt-in complete-case fitting | No | Yes |
+| Prediction and diagnostic plots | No | Yes |
 
-CRAN's own Windows and Debian pretests completed on 30 November 2026 with
-zero errors, zero warnings, and one incoming-feasibility note. That note
-includes new-submission status, author surnames flagged by spell-check, and
-relative README links to files omitted from the source archive. The repository
-now uses public absolute URLs for those links. The corrected documentation is
-prepared for the review process; the pending submission has not been duplicated.
+See the [installation instructions](https://selimyaman.github.io/protectBayes/#install) to switch versions.
+The [R API reference](https://selimyaman.github.io/protectBayes/reference/index.html) follows the GitHub development version.
+For the installed version, run `help(package = "protectBayes")`.
 
-The submitted archive was built with R 4.6.2 and that exact archive passed
-`R CMD check --as-cran --no-manual` on R-devel 4.7.0: zero errors, zero
-warnings, and one expected "New submission" note.
-[Source build and check](https://github.com/selimyaman/protectBayes/actions/runs/46319726544).
-SHA-256: `d04d9387ef075f44d47c0fbc54c633d661619a53e53533811a1c1763862793cb`.
+## Release history and checks
 
+* **26 December 2026.** CRAN published the [first release](https://CRAN.R-project.org/package=protectBayes).
+  See the [CRAN check results](https://cran.r-project.org/web/checks/check_results_protectBayes.html)
+  and [publication metadata](https://github.com/cran/protectBayes/blob/master/DESCRIPTION).
+* **30 November 2026.** We resubmitted 0.1.0 with public URLs in the README after the
+  initial CRAN pretests flagged relative links. The R code and version were unchanged.
+
+The initial archive (SHA-256 `d04d9387ef075f44d47c0fbc54c633d661619a53e53533811a1c1763862793cb`) predates the README corrections.
+The [pre-submission source check](https://github.com/selimyaman/protectBayes/actions/runs/46319726544)
+on R-devel recorded zero errors, zero warnings and one new-submission note.
 The [four-platform check](https://github.com/selimyaman/protectBayes/actions/runs/46319122686)
-also passed. Local R 4.4.1 checks had zero errors/warnings and two notes:
-new submission and unable to verify current time. The latter was absent from
-the current-R CI check. See `validation/r-current-source-check.txt` for the
-recorded archive check.
+also passed. Local checks on R 4.4.1 recorded two notes about the new submission
+and the system clock. See the [validation guide](validation.md) for simulation results and limitations.
 
-The [validation guide](validation.md) reports the simulation checks and their scope.
+The [GitHub release archive](https://github.com/selimyaman/protectBayes/releases/tag/v0.1.0) and the CRAN source
+package have separate build histories. For the published R package, use CRAN.
+[GitHub Actions](https://github.com/selimyaman/protectBayes/actions/workflows/R-CMD-check.yaml) checks the
+development version on Linux, Windows and macOS and runs the worked examples at their pinned revision.
+
+## Other channels
+
+* **Python.** [protectbayes 0.1.0.dev2 on PyPI](https://pypi.org/project/protectbayes/0.1.0.dev2/) passed 47 tests.
+* **R-universe.** The [public registry](https://github.com/selimyaman/selimyaman.r-universe.dev) lists the R package.

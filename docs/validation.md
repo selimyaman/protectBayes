@@ -79,7 +79,8 @@ R CMD INSTALL .
 Rscript -e 'testthat::test_local()'
 Rscript validation/simulation.R 250
 R CMD build .
-R CMD check --as-cran protectBayes_0.1.0.tar.gz
+version=$(Rscript -e 'cat(read.dcf("DESCRIPTION")[1, "Version"])')
+R CMD check --as-cran "protectBayes_${version}.tar.gz"
 ```
 
 The simulation script is outside package tests so CRAN checks remain quick.

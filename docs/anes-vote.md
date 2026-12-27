@@ -37,7 +37,7 @@ In R, `glmnet` also supports predictor-specific penalty factors, including zero 
 
 ## Reproduce the analysis in R
 
-The repository includes the data and script. From a terminal:
+The binary outcome requires the GitHub development version. The commands below install the tested revision and run the analysis with the data in the repository.
 
 ```sh
 git clone https://github.com/selimyaman/protectBayes.git

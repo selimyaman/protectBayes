@@ -3,7 +3,9 @@
 **Bayesian partially protected Lasso and elastic net regression for R.**
 Choose a separate prior for predictors specified in advance and estimate the remaining slopes under a common shrinkage prior.
 
+[![CRAN status](https://www.r-pkg.org/badges/version/protectBayes)](https://CRAN.R-project.org/package=protectBayes)
 [![R checks](https://github.com/selimyaman/protectBayes/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/selimyaman/protectBayes/actions/workflows/R-CMD-check.yaml)
+
 [Documentation](https://selimyaman.github.io/protectBayes/) ·
 [Plot gallery](https://selimyaman.github.io/protectBayes/docs/visualizations.html) ·
 [Mathematical specification](https://selimyaman.github.io/protectBayes/docs/mathematics.html) ·
@@ -15,33 +17,41 @@ improved second version of the [protectR package](https://github.com/selimyaman/
 distributed under the new package name `protectBayes`. It expands protectR with
 Bayesian partially protected Lasso **and elastic net**, updated mathematical
 implementation, richer documentation, reproducible workflows and extensive tests.
-This second-generation package starts its own release series at version 0.1.0.
-The development version (0.1.0.9000) also supports Bernoulli-logistic and Poisson-log models.
-These are extensions to the Gaussian methods in the original papers.
-
-[Field notes: seven real-data tutorials in R and Python](https://selimyaman.github.io/protectBayes/docs/field-notes.html)
 
 ## Install
 
-Until a CRAN release is confirmed, install from GitHub:
+For Gaussian regression, install [protectBayes 0.1.0 from CRAN](https://CRAN.R-project.org/package=protectBayes) in R 4.1 or later.
+
+```r
+install.packages("protectBayes")
+```
+
+### Development version
+
+Use the [GitHub version (0.1.0.9000)](https://github.com/selimyaman/protectBayes) for binary or count outcomes,
+offsets, observation weights, complete-case fitting, or prediction and diagnostic plots.
+To switch versions, start a fresh R session and run the installation command for the version you want.
 
 ```r
 install.packages("remotes")
 remotes::install_url("https://github.com/selimyaman/protectBayes/archive/refs/heads/main.tar.gz")
 ```
 
-CRAN submission and acceptance are distinct from GitHub availability. See
-[release status](https://selimyaman.github.io/protectBayes/docs/release-status.html) for the current verified state.
+Check the installed version with `packageVersion("protectBayes")`.
+See the [release history](https://selimyaman.github.io/protectBayes/docs/release-status.html) and
+[seven real-data tutorials in R and Python](https://selimyaman.github.io/protectBayes/docs/field-notes.html).
 
 ## What changes when you protect party identification?
 
-In the 1996 American National Election Studies, respondents reported which candidate they expected to vote for. We fitted the same six-predictor model twice, giving party identification and ideology their own priors in the second fit. The party-identification slope moved from 1.02 to 1.05 log odds per scale point. Predictions for the 188 held-out respondents barely changed.
+This example uses the GitHub version for logistic regression. In the 1996 American National Election Studies, respondents reported which candidate they expected to vote for. We fitted the same six-predictor model twice, giving party identification and ideology their own priors in the second fit. The party-identification slope moved from 1.02 to 1.05 log odds per scale point. Predictions for the 188 held-out respondents barely changed.
 
 ![Posterior means and 95% intervals for party identification and ideology under the two priors](https://selimyaman.github.io/protectBayes/docs/figures/anes-vote.png)
 
 [Read the election example and run it in R](https://selimyaman.github.io/protectBayes/docs/anes-vote.html) · [Give two predictors a separate prior](https://selimyaman.github.io/protectBayes/docs/protect-two-predictors.html) · [Predict counts with unequal exposure](https://selimyaman.github.io/protectBayes/docs/poisson-exposure.html)
 
 ## Fit and predict
+
+This Gaussian example works with both the CRAN and GitHub versions.
 
 ```r
 library(protectBayes)
@@ -71,6 +81,8 @@ chain seeds and sampler settings. `saveRDS()` preserves the complete analysis
 object. R/Python draws agree in distribution, not bit for bit.
 
 ## Visualize model results
+
+CRAN 0.1.0 includes coefficient intervals and chain traces. The gallery uses the GitHub version for the full set of plots.
 
 **Which coefficients did you protect?** A posterior interval plot separates
 protected predictors from exploratory predictors in a partially protected Lasso.
@@ -132,7 +144,7 @@ original-unit prediction and leakage checks. See [validation](https://selimyaman
 for executed results and limits. Dense matrices and stored posterior draws
 still constrain very large problems.
 
-### Offsets, missing rows, weights and other outcomes
+### Offsets, missing rows, weights and other outcomes (GitHub version)
 
 ```r
 # Binary y (0 or 1): expected predictions are event probabilities.
