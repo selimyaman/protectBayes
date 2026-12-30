@@ -7,9 +7,19 @@ prediction and diagnostic plots. Gaussian regression remains the default.
 Existing calls retain their defaults. The README now explains which
 features require version 0.2.0.
 
-[Platform checks](https://github.com/selimyaman/protectBayes/actions/workflows/R-CMD-check.yaml)
-and [source archive checks](https://github.com/selimyaman/protectBayes/actions/workflows/source-release.yaml)
-are recorded per commit. The results below refer only to the first release.
+## Checks on 30 December 2026 (0.2.0)
+
+* [Platform checks](https://github.com/selimyaman/protectBayes/actions/runs/52735991530)
+  passed on Ubuntu (R release and R-devel), Windows and macOS 15 on Apple
+  Silicon (R release). All 182 test assertions passed without skips or
+  warnings. The example scripts ran against the installed 0.2.0 package.
+* [Source archive](https://github.com/selimyaman/protectBayes/actions/runs/52736775296)
+  built with R release and checked with R-devel using `--as-cran`, including
+  both PDF and HTML manuals. Zero errors, zero warnings and one note about
+  the four days since the first CRAN publication. This first feature update
+  introduces two new model families while maintaining Gaussian defaults.
+* Source SHA-256 for `protectBayes_0.2.0.tar.gz` is
+  `af39a6afe76ced80cd37462dcd84d87b8adde05f0f750535190cd2f159c38b06`.
 
 ## First CRAN release (0.1.0, 2026-12-26)
 

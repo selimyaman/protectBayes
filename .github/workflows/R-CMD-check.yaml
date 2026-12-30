@@ -11,10 +11,10 @@ on:
   workflow_dispatch:
     inputs:
       macos_runner:
-        description: 'macOS image (Intel is available if the ARM queue stalls)'
+        description: 'macOS image (choose macos-15 for Apple Silicon)'
         type: choice
-        default: macos-15
-        options: [macos-15, macos-15-intel]
+        default: macos-15-intel
+        options: [macos-15-intel, macos-15]
 permissions:
   contents: read
 jobs:
@@ -27,8 +27,8 @@ jobs:
           - {os: ubuntu-latest, r: release}
           - {os: ubuntu-latest, r: devel}
           - {os: windows-latest, r: release}
-          # Keep Apple Silicon coverage on a separate runner image from macos-latest.
-          - {os: "${{ inputs.macos_runner || 'macos-15' }}", r: release}
+          # Use the Intel pool on push. Apple Silicon is available on manual runs.
+          - {os: "${{ inputs.macos_runner || 'macos-15-intel' }}", r: release}
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
       R_KEEP_PKG_SOURCE: yes
