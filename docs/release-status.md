@@ -3,6 +3,10 @@
 [protectBayes 0.1.0](https://CRAN.R-project.org/package=protectBayes) was published on CRAN on 26 December 2026.
 It fits Gaussian Bayesian partially protected Lasso and elastic net models in R 4.1 or later.
 
+The README bundled with CRAN 0.1.0 was written before acceptance.
+Its instruction to install from GitHub while waiting for CRAN is outdated.
+For the stable release, run this in R.
+
 ```r
 install.packages("protectBayes")
 ```
@@ -43,5 +47,5 @@ development version on Linux, Windows and macOS and runs the worked examples at 
 
 ## Other channels
 
-* **Python.** [protectbayes 0.1.0.dev2 on PyPI](https://pypi.org/project/protectbayes/0.1.0.dev2/) passed 47 tests.
+* **Python.** See [protectbayes on PyPI](https://pypi.org/project/protectbayes/) for the current Python release and [installation instructions](https://selimyaman.github.io/protectbayes-python/#install).
 * **R-universe.** The [public registry](https://github.com/selimyaman/selimyaman.r-universe.dev) lists the R package.

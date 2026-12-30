@@ -20,13 +20,17 @@ implementation, richer documentation, reproducible workflows and extensive tests
 
 ## Install
 
+### Stable release on CRAN
+
 For Gaussian regression, install [protectBayes 0.1.0 from CRAN](https://CRAN.R-project.org/package=protectBayes) in R 4.1 or later.
+The second command reports the installed version.
 
 ```r
 install.packages("protectBayes")
+packageVersion("protectBayes")
 ```
 
-### Development version
+### Development version on GitHub
 
 Use the [GitHub version (0.1.0.9000)](https://github.com/selimyaman/protectBayes) for binary or count outcomes,
 offsets, observation weights, complete-case fitting, or prediction and diagnostic plots.
@@ -37,7 +41,6 @@ install.packages("remotes")
 remotes::install_url("https://github.com/selimyaman/protectBayes/archive/refs/heads/main.tar.gz")
 ```
 
-Check the installed version with `packageVersion("protectBayes")`.
 See the [release history](https://selimyaman.github.io/protectBayes/docs/release-status.html) and
 [seven real-data tutorials in R and Python](https://selimyaman.github.io/protectBayes/docs/field-notes.html).
 
