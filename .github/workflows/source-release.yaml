@@ -14,7 +14,7 @@ jobs:
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - uses: r-lib/actions/setup-pandoc@v2
       - uses: r-lib/actions/setup-r@v2
         with:
@@ -28,7 +28,7 @@ jobs:
         run: |
           R CMD build .
           sha256sum protectBayes_*.tar.gz | tee SHA256SUMS
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: cran-source
           path: |
@@ -42,8 +42,8 @@ jobs:
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v7
         with:
           name: cran-source
           path: source
@@ -56,10 +56,10 @@ jobs:
         with:
           extra-packages: any::rcmdcheck
           needs: check
-      - name: Install tools for PDF manual checks
+      - name: Install tools for PDF and HTML manual checks
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended lmodern qpdf
+          sudo apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-fonts-extra lmodern qpdf tidy
       - name: Verify and check the exact source archive with R-devel
         working-directory: source
         run: |
