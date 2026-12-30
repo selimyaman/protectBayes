@@ -2,8 +2,19 @@ name: R checks
 on:
   push:
     branches: [main]
+    # These delivery-only files are excluded from the R package.
+    paths-ignore:
+      - '.github/workflows/cran-*.yaml'
+      - '.github/cran-*.R'
+      - '.github/workflows/source-release.yaml'
   pull_request:
   workflow_dispatch:
+    inputs:
+      macos_runner:
+        description: 'macOS image (Intel is available if the ARM queue stalls)'
+        type: choice
+        default: macos-15
+        options: [macos-15, macos-15-intel]
 permissions:
   contents: read
 jobs:
@@ -17,7 +28,7 @@ jobs:
           - {os: ubuntu-latest, r: devel}
           - {os: windows-latest, r: release}
           # Keep Apple Silicon coverage on a separate runner image from macos-latest.
-          - {os: macos-15, r: release}
+          - {os: "${{ inputs.macos_runner || 'macos-15' }}", r: release}
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
       R_KEEP_PKG_SOURCE: yes

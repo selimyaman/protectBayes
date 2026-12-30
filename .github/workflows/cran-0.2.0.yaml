@@ -1,0 +1,108 @@
+name: protectBayes 0.2.0 release and CRAN submission
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/cran-0.2.0.yaml
+      - .github/cran-0.2.0.R
+  workflow_dispatch: # Preview only
+  schedule:
+    - cron: '17 8 8 1 *' # 11:17 Istanbul, restricted to 2027 below
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: protectBayes-0.2.0
+  cancel-in-progress: false
+env:
+  SOURCE_SHA: 3ff8a1a6672ac23c0dbe360aab4936fa05bfff2f
+  ARCHIVE: protectBayes_0.2.0.tar.gz
+  DIGEST: af39a6afe76ced80cd37462dcd84d87b8adde05f0f750535190cd2f159c38b06
+jobs:
+  window:
+    if: github.repository == 'selimyaman/protectBayes' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    outputs:
+      mode: ${{ steps.plan.outputs.mode }}
+    steps:
+      - id: plan
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" != schedule ]]; then
+            echo "mode=preview" >> "$GITHUB_OUTPUT"
+          elif [[ "$(date -u +%F)" == 2027-01-08 && "$GITHUB_RUN_ATTEMPT" == 1 ]]; then
+            echo "mode=submit" >> "$GITHUB_OUTPUT"
+          fi
+
+  verify:
+    needs: window
+    if: needs.window.outputs.mode != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Verify the source commit and its checks
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # The follow-up commit only installed missing PDF / HTML check tools.
+          tests=d173be82253055cc21f73d746edd164665ff0a5f
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/52735991530" |
+            jq -e --arg sha "$tests" '.head_sha == $sha and .conclusion == "success"'
+          gh api "repos/$GITHUB_REPOSITORY/compare/$tests...$SOURCE_SHA" |
+            jq -e '[.files[].filename] == [".github/workflows/source-release.yaml"]'
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/52736775296" |
+            jq -e '.head_sha == env.SOURCE_SHA and .conclusion == "success"'
+          gh run download 52736775296 --name cran-source --dir "$RUNNER_TEMP/candidate"
+          cd "$RUNNER_TEMP/candidate"
+          echo "$DIGEST  $ARCHIVE" | sha256sum --check
+      - uses: r-lib/actions/setup-pandoc@v2
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: devel
+          use-public-rspm: true
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          needs: check
+          extra-packages: any::rcmdcheck, any::xfun, any::curl, any::xml2
+      - name: Install manual validation tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-fonts-extra lmodern qpdf tidy
+      - name: Check the archive and CRAN queue, then apply the date gate
+        env:
+          MODE: ${{ needs.window.outputs.mode }}
+        run: |
+          cd "$RUNNER_TEMP/candidate"
+          echo "$DIGEST  $ARCHIVE" | sha256sum --check
+          Rscript "$GITHUB_WORKSPACE/.github/cran-0.2.0.R"
+
+  github-release:
+    needs: verify
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - name: Attach the verified R source package to v0.2.0
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if gh release view v0.2.0 >/dev/null 2>&1; then
+            gh release download v0.2.0 --pattern "$ARCHIVE"
+            echo "$DIGEST  $ARCHIVE" | sha256sum --check
+            exit 0
+          fi
+          gh run download 52736775296 --name cran-source
+          echo "$DIGEST  $ARCHIVE" | sha256sum --check
+          gh release create v0.2.0 "$ARCHIVE" --target "$SOURCE_SHA" \
+            --title 'protectBayes 0.2.0' --notes-file - <<'NOTES'
+          This release adds Bernoulli-logistic and Poisson-log regression, offsets, observation weights, optional complete-case fitting, cross-validation for discrete outcomes, and prediction and convergence plots. Gaussian regression remains the default.
+
+          The attached R source package was built with R release and checked with R-devel, including the PDF and HTML manuals. [Platform checks and 182 test assertions](https://github.com/selimyaman/protectBayes/actions/runs/52735991530) passed for the package code.
+
+          For the CRAN submission, use the attached protectBayes_0.2.0.tar.gz file. See [CRAN](https://CRAN.R-project.org/package=protectBayes) for the current registry version.
+          NOTES
