@@ -1,6 +1,6 @@
 Package: protectBayes
 Title: Bayesian Partially Protected Lasso and Elastic Net Regression
-Version: 0.1.0.9000
+Version: 0.2.0
 Authors@R: c(
     person("Selim", "Yaman", email = "selimyaman26@gmail.com",
            role = c("aut", "cre"), comment = c(ORCID = "0000-0003-4723-5512")),

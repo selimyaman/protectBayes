@@ -1,3 +1,16 @@
+## Update from 0.1.0 to 0.2.0
+
+This update adds Bernoulli-logistic and Poisson-log models to the two
+partially protected priors. It also adds offsets, observation weights,
+opt-in complete-case fitting, cross-validation for discrete outcomes and
+prediction and diagnostic plots. Gaussian regression remains the default.
+Existing calls retain their defaults. The README now explains which
+features require version 0.2.0.
+
+[Platform checks](https://github.com/selimyaman/protectBayes/actions/workflows/R-CMD-check.yaml)
+and [source archive checks](https://github.com/selimyaman/protectBayes/actions/workflows/source-release.yaml)
+are recorded per commit. The results below refer only to the first release.
+
 ## First CRAN release (0.1.0, 2026-12-26)
 
 CRAN published [protectBayes 0.1.0](https://CRAN.R-project.org/package=protectBayes) on 26 December 2026.

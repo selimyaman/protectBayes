@@ -4,11 +4,11 @@ Three events over two days and three over eight days imply different rates. Here
 
 ## Install
 
-This example uses Poisson regression and an offset. Both require the GitHub development version. The command below installs the revision used for this example.
+Poisson regression with an offset requires [protectBayes 0.2.0 or later](release-status.md).
+Check the installed version before fitting the model.
 
 ```r
-if (!requireNamespace("remotes", quietly = TRUE)) install.packages("remotes")
-remotes::install_url("https://github.com/selimyaman/protectBayes/archive/3ecd2a313e3c0e908142d56a31ad1a1398d98169.tar.gz")
+stopifnot(packageVersion("protectBayes") >= "0.2.0")
 ```
 
 ## Fit and check

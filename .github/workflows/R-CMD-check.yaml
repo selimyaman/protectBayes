@@ -16,7 +16,8 @@ jobs:
           - {os: ubuntu-latest, r: release}
           - {os: ubuntu-latest, r: devel}
           - {os: windows-latest, r: release}
-          - {os: macos-latest, r: release}
+          # Keep Apple Silicon coverage on a separate runner image from macos-latest.
+          - {os: macos-15, r: release}
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
       R_KEEP_PKG_SOURCE: yes
@@ -35,7 +36,7 @@ jobs:
         with:
           args: 'c("--no-manual", "--as-cran")'
           error-on: '"warning"'
-  published-examples:
+  package-examples:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -44,8 +45,10 @@ jobs:
           use-public-rspm: true
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          extra-packages: any::remotes
-      - name: Install the public revision used in the articles
-        run: Rscript -e 'remotes::install_url("https://github.com/selimyaman/protectBayes/archive/3ecd2a313e3c0e908142d56a31ad1a1398d98169.tar.gz", upgrade="never")'
+          needs: check
+      - name: Install and test the checked-out package
+        run: |
+          R CMD INSTALL --install-tests .
+          Rscript -e 'version <- read.dcf("DESCRIPTION")[1, "Version"]; stopifnot(as.character(packageVersion("protectBayes")) == version); message("Testing protectBayes ", version); testthat::test_package("protectBayes", reporter = "check", stop_on_failure = TRUE)'
       - run: python3 tools/check_guides.py r
       - run: Rscript examples/anes_vote.R

@@ -1,6 +1,7 @@
 # protectBayes
 
 **Bayesian partially protected Lasso and elastic net regression for R.**
+Fit continuous, binary and count outcomes with Gaussian, Bernoulli and Poisson models.
 Choose a separate prior for predictors specified in advance and estimate the remaining slopes under a common shrinkage prior.
 
 [![CRAN status](https://www.r-pkg.org/badges/version/protectBayes)](https://CRAN.R-project.org/package=protectBayes)
@@ -20,33 +21,21 @@ implementation, richer documentation, reproducible workflows and extensive tests
 
 ## Install
 
-### Stable release on CRAN
-
-For Gaussian regression, install [protectBayes 0.1.0 from CRAN](https://CRAN.R-project.org/package=protectBayes) in R 4.1 or later.
-The second command reports the installed version.
+Install the [CRAN package](https://CRAN.R-project.org/package=protectBayes) in R 4.1 or later and check the installed version.
 
 ```r
 install.packages("protectBayes")
 packageVersion("protectBayes")
 ```
 
-### Development version on GitHub
-
-Use the [GitHub version (0.1.0.9000)](https://github.com/selimyaman/protectBayes) for binary or count outcomes,
-offsets, observation weights, complete-case fitting, or prediction and diagnostic plots.
-To switch versions, start a fresh R session and run the installation command for the version you want.
-
-```r
-install.packages("remotes")
-remotes::install_url("https://github.com/selimyaman/protectBayes/archive/refs/heads/main.tar.gz")
-```
-
+Version 0.1.0 fits Gaussian models. Version 0.2.0 adds binary and count outcomes,
+offsets, observation weights, complete-case fitting, and prediction and diagnostic plots.
 See the [release history](https://selimyaman.github.io/protectBayes/docs/release-status.html) and
 [seven real-data tutorials in R and Python](https://selimyaman.github.io/protectBayes/docs/field-notes.html).
 
 ## What changes when you protect party identification?
 
-This example uses the GitHub version for logistic regression. In the 1996 American National Election Studies, respondents reported which candidate they expected to vote for. We fitted the same six-predictor model twice, giving party identification and ideology their own priors in the second fit. The party-identification slope moved from 1.02 to 1.05 log odds per scale point. Predictions for the 188 held-out respondents barely changed.
+This logistic regression example requires protectBayes 0.2.0 or later. In the 1996 American National Election Studies, respondents reported which candidate they expected to vote for. We fitted the same six-predictor model twice, giving party identification and ideology their own priors in the second fit. The party-identification slope moved from 1.02 to 1.05 log odds per scale point. Predictions for the 188 held-out respondents barely changed.
 
 ![Posterior means and 95% intervals for party identification and ideology under the two priors](https://selimyaman.github.io/protectBayes/docs/figures/anes-vote.png)
 
@@ -54,7 +43,7 @@ This example uses the GitHub version for logistic regression. In the 1996 Americ
 
 ## Fit and predict
 
-This Gaussian example works with both the CRAN and GitHub versions.
+The Gaussian example works with protectBayes 0.1.0 and later.
 
 ```r
 library(protectBayes)
@@ -85,7 +74,7 @@ object. R/Python draws agree in distribution, not bit for bit.
 
 ## Visualize model results
 
-CRAN 0.1.0 includes coefficient intervals and chain traces. The gallery uses the GitHub version for the full set of plots.
+Version 0.1.0 includes coefficient intervals and chain traces. Version 0.2.0 adds prediction and diagnostic plots.
 
 **Which coefficients did you protect?** A posterior interval plot separates
 protected predictors from exploratory predictors in a partially protected Lasso.
@@ -147,15 +136,21 @@ original-unit prediction and leakage checks. See [validation](https://selimyaman
 for executed results and limits. Dense matrices and stored posterior draws
 still constrain very large problems.
 
-### Offsets, missing rows, weights and other outcomes (GitHub version)
+### Binary and count outcomes, offsets and weights (0.2.0 or later)
 
 ```r
-# Binary y (0 or 1): expected predictions are event probabilities.
-protect_lasso(y ~ theory + exploratory, binary_data, family = "binomial")
-
-# Counts with known exposure: predictions are expected counts at that exposure.
-protect_elastic_net(events ~ theory + offset(log(exposure)), count_data,
-                    family = "poisson", na.action = na.omit)
+# Each row represents one observation period.
+visits <- data.frame(
+  weekend = rep(c(0, 1), 4),
+  days = c(2, 2, 4, 4, 8, 8, 3, 3),
+  events = c(3, 5, 6, 9, 13, 18, 4, 7),
+  repeat_visit = c(0, 1, 0, 0, 1, 1, 0, 1)
+)
+binary <- protect_lasso(repeat_visit ~ weekend, visits, family = "binomial", seed = 27)
+counts <- protect_elastic_net(events ~ weekend + offset(log(days)), visits,
+                              family = "poisson", seed = 27)
+predict(binary, data.frame(weekend = c(0, 1)))
+predict(counts, data.frame(weekend = c(0, 0), days = c(3, 6)))
 ```
 
 * Use formula `offset()` or an explicit `offset` vector (the two add).

@@ -12,8 +12,9 @@ knitr::opts_chunk$set(collapse=TRUE, comment="#>")
 ```
 
 Choose theoretically justified protection before examining outcome associations.
-Both models support Gaussian outcomes; protection does not imply causality or
-statistical significance. The default residual variance prior is inverse-gamma
+Both priors support Gaussian, Bernoulli and Poisson outcomes. Protection does
+not imply causality or statistical significance. For Gaussian models, the
+default residual variance prior is inverse-gamma
 with shape 2 and scale 1. Change it to suit your response units.
 
 ```{r data}
@@ -75,6 +76,39 @@ The fit includes original-scale draws, chain seeds and sampler settings.
 prior choices and validation scripts are included in the
 GitHub repository. Continuous shrinkage does not yield exact zero coefficients
 or posterior inclusion probabilities.
+
+## Binary and count outcomes
+
+For a binary response, each row represents one trial. The fitted mean is
+the probability of the event. For counts observed over unequal time spans,
+include the log of the positive exposure as an offset. The fitted mean is
+then the expected count over the specified exposure.
+
+```{r discrete}
+visits <- data.frame(
+  weekend = rep(c(0, 1), 4),
+  days = c(2, 2, 4, 4, 8, 8, 3, 3),
+  events = c(3, 5, 6, 9, 13, 18, 4, 7),
+  repeat_visit = c(0, 1, 0, 0, 1, 1, 0, 1)
+)
+binary <- protect_lasso(repeat_visit ~ weekend, visits, family = "binomial",
+                        chains = 2, draws = 200, warmup = 200, seed = 27)
+p <- predict(binary, data.frame(weekend = c(0, 1)))
+stopifnot(all(is.finite(p)), all(p >= 0 & p <= 1))
+p
+
+counts <- protect_elastic_net(events ~ weekend + offset(log(days)), visits,
+                              family = "poisson", chains = 2, draws = 200,
+                              warmup = 200, seed = 27)
+future <- data.frame(weekend = c(0, 0), days = c(3, 6))
+mu <- posterior_epred(counts, future)
+stopifnot(isTRUE(all.equal(mu[, 2], 2 * mu[, 1], check.attributes = FALSE)))
+colMeans(mu)
+```
+
+Holding the other predictors fixed, doubling exposure doubles the expected
+count in every draw. Simulated observations from `posterior_predict()`
+also include random variation in the counts.
 
 ## Citation
 

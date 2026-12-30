@@ -37,12 +37,13 @@ In R, `glmnet` also supports predictor-specific penalty factors, including zero 
 
 ## Reproduce the analysis in R
 
-The binary outcome requires the GitHub development version. The commands below install the tested revision and run the analysis with the data in the repository.
+The binary outcome requires [protectBayes 0.2.0 or later](release-status.md).
+The repository includes the data and the analysis script.
 
 ```sh
 git clone https://github.com/selimyaman/protectBayes.git
 cd protectBayes
-Rscript -e 'if (!requireNamespace("remotes", quietly=TRUE)) install.packages("remotes", repos="https://cloud.r-project.org"); remotes::install_url("https://github.com/selimyaman/protectBayes/archive/3ecd2a313e3c0e908142d56a31ad1a1398d98169.tar.gz")'
+Rscript -e 'stopifnot(packageVersion("protectBayes") >= "0.2.0")'
 Rscript examples/anes_vote.R
 ```
 

@@ -1,15 +1,15 @@
 # protectBayes
 
 > R package for Gaussian Bayesian partially protected Lasso (BPL) and elastic
-> net (BPEN), with Bernoulli-logistic and Poisson-log extensions in the
-> development version, by Selim Yaman, Yasir Atalan and Jeff Gill.
+> net (BPEN), with Bernoulli-logistic and Poisson-log extensions in
+> version 0.2.0, by Selim Yaman, Yasir Atalan and Jeff Gill.
 
 Base URL: https://github.com/selimyaman/protectBayes/blob/main/
 
 [CRAN 0.1.0](https://CRAN.R-project.org/package=protectBayes) supports Gaussian models. Install with `install.packages("protectBayes")`.
-The GitHub development version (0.1.0.9000) adds binary and count outcomes, offsets,
+Version 0.2.0 adds binary and count outcomes, offsets,
 weights, complete-case fitting, and prediction and diagnostic plots.
-The binary and count recipes pin the tested development revision.
+Check packageVersion("protectBayes") and see the [release status](docs/release-status.md) for installation options.
 
 ## Worked examples
 
@@ -38,7 +38,7 @@ is a rate: larger means stronger shrinkage. BPL protection retains fixed local
 shrinkage. BPEN protected slopes have a weak normal prior. Protect by exact
 column/term names. Inspect diagnostics() and summary() before inference.
 Do not describe continuous coefficients as exact variable-selection indicators.
-Gaussian is the default. The development version accepts family = "binomial"
+Gaussian is the default. Version 0.2.0 accepts family = "binomial"
 for binary data (0/1) and family = "poisson" for counts. It also supports
 fixed offsets, Gaussian precision weights, integer discrete frequency weights
 and opt-in complete-case fitting. No
@@ -52,8 +52,8 @@ causal guarantees or universal predictive advantages are claimed.
 - Extract coefficient summaries and chain diagnostics: summary(fit); diagnostics(fit)
 - Get posterior expected values or future outcome draws: posterior_epred(fit, newdata); posterior_predict(fit, newdata)
 - Draw coefficient intervals: plot(fit, type = "intervals")
-- Plot sampler diagnostics (GitHub): plot(fit, type = "diagnostics")
-- Draw expected and predictive intervals (GitHub): plot(fit, type = "prediction", newdata = newdata, index = newdata$x)
+- Plot sampler diagnostics (0.2.0): plot(fit, type = "diagnostics")
+- Draw expected and predictive intervals (0.2.0): plot(fit, type = "prediction", newdata = newdata, index = newdata$x)
 - Inspect individual chains: plot(fit, type = "trace", parameter = "theory")
 
 ## Scholarly citation

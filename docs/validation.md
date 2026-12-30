@@ -3,9 +3,9 @@
 Observed on 30 November 2026. R 4.4.1 on Apple Silicon, macOS. Full environment
 and BLAS details are in `validation/simulation-log.txt`.
 
-## Development likelihood and input tests
+## Likelihood and input tests for 0.2.0
 
-The development test suite compares tiny Bernoulli-Lasso and Poisson-elastic-net
+The test suite compares tiny Bernoulli-Lasso and Poisson-elastic-net
 posterior means and SDs against direct two-dimensional grid integration.
 Gaussian precision weighting is checked against explicit whitening and the
 analytic conditional intercept distribution. Tests also check offset additivity,
@@ -13,7 +13,7 @@ frequency-weighted log likelihoods, outcome-scale posterior prediction,
 complete-case row alignment, and held-out precision-weighted CV scoring.
 These fixtures do not establish performance on large or highly informative models.
 
-## Automated checks
+## Archived Gaussian checks for 0.1.0
 
 * 19 test groups, **90 passing assertions**, zero failures/skips/warnings in the
   clean-locale local run. Exact test results are in `validation/r-test-results.csv`.
@@ -89,7 +89,7 @@ restores caller RNG; exact bitwise cross-platform reproduction is not promised.
 
 ## Remaining limits
 
-The 0.1.0 results above are for Gaussian models. The development version
+The 0.1.0 results above are for Gaussian models. Version 0.2.0
 adds binary and count likelihoods; these Gaussian benchmarks do not validate
 them. No sparse-design, imputation, survey-weighted or multilevel likelihood. Real-data predictive superiority,
 causal validity and empirical-paper replication have not been established.

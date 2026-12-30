@@ -1,10 +1,9 @@
-# protectBayes 0.1.0.9000 (development)
+# protectBayes 0.2.0
 
-* Add four model visualization views through plot(): coefficient intervals,
-  predictive uncertainty, chain traces, and convergence diagnostics.
-  Coefficient and trace calls remain compatible with earlier versions.
+* Add prediction and convergence diagnostic plots to `plot()`. Existing
+  coefficient interval and chain trace calls remain compatible.
 
-* Add fixed formula and explicit offsets, Gaussian relative precision weights,
+* Add formula and explicit offsets, Gaussian relative precision weights,
   and opt-in complete-case handling while preserving Gaussian defaults.
 * Add Bernoulli-logistic and Poisson-log likelihoods with integer frequency
   weights, family-specific predictions and pointwise likelihoods.

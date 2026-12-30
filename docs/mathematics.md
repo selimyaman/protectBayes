@@ -2,7 +2,7 @@
 
 The Gaussian samplers implement the two published partially protected priors
 with the parameterizations below. Bernoulli-logistic and Poisson-log are
-extensions in the [GitHub development version](release-status.md). For CRAN 0.1.0,
+extensions in the [0.2.0 release](release-status.md). For CRAN 0.1.0,
 use the Gaussian specification with zero offsets, unit weights and complete input data. See the [migration guide](migration.md) for API changes.
 
 ## Data and intercept (Gaussian)

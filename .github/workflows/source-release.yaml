@@ -1,6 +1,11 @@
 name: CRAN source archive
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - DESCRIPTION
+      - .github/workflows/source-release.yaml
 permissions:
   contents: read
 jobs:
@@ -19,11 +24,18 @@ jobs:
         with:
           extra-packages: any::rcmdcheck
           needs: check
-      - run: R CMD build .
+      - name: Build the source archive with R release
+        run: |
+          R CMD build .
+          sha256sum protectBayes_*.tar.gz | tee SHA256SUMS
       - uses: actions/upload-artifact@v4
         with:
           name: cran-source
-          path: protectBayes_*.tar.gz
+          path: |
+            protectBayes_*.tar.gz
+            SHA256SUMS
+          if-no-files-found: error
+          retention-days: 30
   check-devel:
     needs: build
     runs-on: ubuntu-latest
@@ -44,4 +56,12 @@ jobs:
         with:
           extra-packages: any::rcmdcheck
           needs: check
-      - run: Rscript -e 'rcmdcheck::rcmdcheck(list.files("source", full.names=TRUE), args=c("--no-manual", "--as-cran"), error_on="warning")'
+      - name: Install tools for PDF manual checks
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended lmodern qpdf
+      - name: Verify and check the exact source archive with R-devel
+        working-directory: source
+        run: |
+          sha256sum -c SHA256SUMS
+          Rscript -e 'archive <- Sys.glob("protectBayes_*.tar.gz"); stopifnot(length(archive) == 1L); rcmdcheck::rcmdcheck(archive, args = "--as-cran", error_on = "warning")'
