@@ -98,7 +98,10 @@ jobs:
           fi
           gh run download 52736775296 --name cran-source
           echo "$DIGEST  $ARCHIVE" | sha256sum --check
-          gh release create v0.2.0 "$ARCHIVE" --target "$SOURCE_SHA" \
+          # Only tag this push if changes since the build are excluded by .Rbuildignore.
+          gh api "repos/$GITHUB_REPOSITORY/compare/$SOURCE_SHA...$GITHUB_SHA" |
+            jq -e '(.files | length) < 300 and all(.files[].filename; startswith(".github/") or . == "cran-comments.md")'
+          gh release create v0.2.0 "$ARCHIVE" --target "$GITHUB_SHA" \
             --title 'protectBayes 0.2.0' --notes-file - <<'NOTES'
           This release adds Bernoulli-logistic and Poisson-log regression, offsets, observation weights, optional complete-case fitting, cross-validation for discrete outcomes, and prediction and convergence plots. Gaussian regression remains the default.
 
